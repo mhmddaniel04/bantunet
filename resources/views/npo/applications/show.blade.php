@@ -13,7 +13,7 @@
     $whatsApp = 'https://wa.me/'.(str_starts_with($digits, '0') ? '6'.$digits : $digits);
 @endphp
 
-    <a href="{{ route('npo.applications.index', ['event' => $event->event_id]) }}" class="back-link">← Back to applications</a>
+    <a href="{{ route('npo.applications.index', ['event' => $event->event_id]) }}" class="back-link"><x-icon name="arrow-left" /> Back to applications</a>
 
     <x-page-header :eyebrow="'Application '.$submission->tracking_code" :title="$submission->volunteer_name">
         <span class="{{ $submission->statusBadgeClass() }}">{{ $submission->review_status }}</span>
@@ -35,7 +35,7 @@
                         <dt>Phone</dt>
                         <dd>
                             {{ $submission->volunteer_phone }}
-                            · <a href="{{ $whatsApp }}" class="link" target="_blank" rel="noopener">WhatsApp ↗</a>
+                            · <a href="{{ $whatsApp }}" class="link" target="_blank" rel="noopener">WhatsApp <x-icon name="arrow-up-right" class="icon--nudge" /></a>
                         </dd>
                     </div>
                     <div>
@@ -78,7 +78,7 @@
                         <dd>
                             @if ($submission->resume_path)
                                 <a href="{{ route('npo.applications.resume', $submission) }}" class="btn btn--secondary btn--sm">
-                                    ⬇ Download {{ $submission->resume_original_name }}
+                                    <x-icon name="download" /> Download {{ $submission->resume_original_name }}
                                 </a>
                             @else
                                 <span class="text-muted">No résumé uploaded.</span>
@@ -131,7 +131,7 @@
 
                     <x-form.radio-cards name="decision" label="Decision"
                                         :value="$submission->isPending() ? null : $submission->review_status"
-                                        :options="[Submission::STATUS_APPROVED => '✓ Approve', Submission::STATUS_REJECTED => '✕ Reject']" />
+                                        :options="[Submission::STATUS_APPROVED => 'Approve', Submission::STATUS_REJECTED => 'Reject']" />
 
                     <x-form.textarea name="reviewer_note" label="Note to volunteer (optional)" rows="4"
                                      :value="$submission->reviewer_note"

@@ -10,10 +10,10 @@
     </header>
 
     <div class="stats">
-        <x-stat-card label="Open initiatives"  :value="$stats['open_events']"  hint="Accepting volunteers now" />
-        <x-stat-card label="Total initiatives" :value="$stats['total_events']" hint="All time" />
-        <x-stat-card label="Applications"      :value="$stats['applications']" hint="All time" />
-        <x-stat-card label="Pending review"    :value="$stats['pending']"      hint="Need your decision"
+        <x-stat-card label="Open initiatives"  :value="$stats['open_events']"  hint="Accepting volunteers now" icon="calendar" />
+        <x-stat-card label="Total initiatives" :value="$stats['total_events']" hint="All time" icon="layout-dashboard" />
+        <x-stat-card label="Applications"      :value="$stats['applications']" hint="All time" icon="inbox" />
+        <x-stat-card label="Pending review"    :value="$stats['pending']"      hint="Need your decision" icon="clock"
                      :alert="$stats['pending'] > 0" />
     </div>
 
@@ -23,7 +23,7 @@
         <ul class="checklist">
             @foreach ($checklist as $step)
                 <li @class(['checklist__item', 'is-done' => $step['done']])>
-                    <span class="checklist__dot">{{ $step['done'] ? '✓' : $loop->iteration }}</span>
+                    <span class="checklist__dot">@if ($step['done']) <x-icon name="check" size="13" /> @else {{ $loop->iteration }} @endif</span>
                     {{ $step['label'] }}
                 </li>
             @endforeach

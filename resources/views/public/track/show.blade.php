@@ -23,7 +23,7 @@
             'title' => 'Application submitted',
             'text'  => $submission->created_at->format('j M Y, g:i A'),
             'state' => 'done',
-            'icon'  => '✓',
+            'icon'  => 'check',
         ],
         [
             'title' => 'Review by '.$organization->org_name,
@@ -31,17 +31,17 @@
                 ? 'Reviewed on '.$submission->reviewed_at->format('j M Y')
                 : ($isPending ? 'The organisation is reviewing applications.' : 'Not reviewed.'),
             'state' => $isPending ? 'current' : 'done',
-            'icon'  => $isPending ? '' : '✓',
+            'icon'  => $isPending ? null : 'check',
         ],
         [
             'title' => $decisionTitle,
             'text'  => $decisionText,
             'state' => $isPending ? 'upcoming' : strtolower($status),
             'icon'  => match ($status) {
-                Submission::STATUS_APPROVED  => '✓',
-                Submission::STATUS_REJECTED  => '✕',
-                Submission::STATUS_WITHDRAWN => '–',
-                default                      => '',
+                Submission::STATUS_APPROVED  => 'check',
+                Submission::STATUS_REJECTED  => 'x',
+                Submission::STATUS_WITHDRAWN => 'minus',
+                default                      => null,
             },
         ],
     ];
@@ -52,7 +52,7 @@
 
             @if (session('just_applied'))
                 <div class="success-banner">
-                    <span class="success-banner__icon">✓</span>
+                    <span class="success-banner__icon"><x-icon name="check" size="22" class="icon--draw" /></span>
                     <div>
                         <h2 class="success-banner__title">Application sent!</h2>
                         <p>
@@ -77,7 +77,7 @@
                     <ol class="timeline">
                         @foreach ($steps as $step)
                             <li class="timeline__item is-{{ $step['state'] }}">
-                                <span class="timeline__dot">{{ $step['icon'] }}</span>
+                                <span class="timeline__dot">@if ($step['icon']) <x-icon :name="$step['icon']" size="13" /> @endif</span>
                                 <div>
                                     <p class="timeline__title">{{ $step['title'] }}</p>
                                     <p class="timeline__text">{{ $step['text'] }}</p>

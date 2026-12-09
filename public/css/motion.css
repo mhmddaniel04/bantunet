@@ -1,0 +1,597 @@
+/* ==========================================================================
+   BantuNet animations
+   Every animation is switched off for people who turn on "Reduce motion"
+   in their phone or computer settings (section 99).
+   The matching JavaScript is public/js/motion.js
+   ========================================================================== */
+
+:root {
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+
+/* A1. FADE UP ON SCROLL -----------------------------------------------------
+   motion.js adds .reveal to cards and sections below the fold.
+   --i staggers cards in the same row (0, 1, 2...). */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+
+/* A2. HEADLINE REVEAL (word by word) ----------------------------------------
+   <h1 data-split> is hidden until motion.js has split it into words. */
+
+.js [data-split]:not(.is-split) {
+    visibility: hidden;
+}
+
+.split-word {
+    display: inline-block;
+    animation: word-up 0.8s var(--ease-out) both;
+    animation-delay: calc(var(--w, 0) * 80ms + 100ms);
+}
+
+@keyframes word-up {
+    from { opacity: 0; transform: translateY(0.45em); filter: blur(4px); }
+    to   { opacity: 1; transform: none; filter: none; }
+}
+
+
+/* A3. NUMBER COUNT-UP -------------------------------------------------------
+   Any element with data-count="243" (motion.js). */
+
+[data-count] {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* A4. CARD LIFT AND PHOTO ZOOM ---------------------------------------------- */
+
+.event-card,
+.match-card,
+.category-tile,
+.stat {
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+}
+
+.event-card:hover,
+.match-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px -18px rgba(26, 26, 26, 0.35);
+}
+
+.category-tile:hover,
+.stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -18px rgba(26, 26, 26, 0.3);
+}
+
+.event-card__media img,
+.match-card__media img {
+    transition: transform 0.7s var(--ease-out);
+}
+
+.event-card:hover .event-card__media img,
+.match-card:hover .match-card__media img {
+    transform: scale(1.07);
+}
+
+
+/* A5. MATCH SCORE RING ------------------------------------------------------ */
+
+.score-ring {
+    position: relative;
+    width: 104px;
+    height: 104px;
+    margin: 0 auto;
+}
+
+.score-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.score-ring circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.score-ring__track {
+    stroke: var(--brand-soft);
+}
+
+.score-ring__fill {
+    stroke: var(--brand);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--value, 0));
+    transition: stroke-dashoffset 1.4s var(--ease-out);
+}
+
+/* motion.js empties the ring first, then fills it when it scrolls into view */
+.score-ring.is-empty .score-ring__fill {
+    stroke-dashoffset: 100;
+    transition: none;
+}
+
+.score-ring__value {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+
+/* A6. AI THINKING SKELETON (Smart Match loading screen) --------------------- */
+
+.ai-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    background: rgba(245, 243, 239, 0.94);
+    backdrop-filter: blur(6px);
+    animation: fade-in 0.3s ease both;
+}
+
+.ai-loading[hidden] {
+    display: none;
+}
+
+.ai-loading__box {
+    display: grid;
+    gap: 14px;
+    width: min(560px, 100%);
+}
+
+.ai-loading__msg {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--brand);
+    font-weight: 600;
+}
+
+.ai-loading__msg span {
+    animation: fade-in 0.4s ease both;
+}
+
+.skeleton-card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+}
+
+.skeleton-card__lines {
+    display: grid;
+    align-content: center;
+    gap: 10px;
+}
+
+.skeleton {
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--brand-soft) 25%, #F6D5D9 50%, var(--brand-soft) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.3s linear infinite;
+}
+
+.skeleton--media { height: 72px; border-radius: var(--radius); }
+.skeleton--line  { height: 12px; }
+.skeleton--short { width: 60%; }
+
+@keyframes shimmer {
+    to { background-position: -200% 0; }
+}
+
+
+/* A7. PARTNER NPO MARQUEE ---------------------------------------------------
+   Markup comes with the "Partner NPO strip" feature:
+   <div class="marquee"><div class="marquee__track"> items twice </div></div> */
+
+.marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee__track {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee__track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+
+/* A8. SAVE HEART POP --------------------------------------------------------
+   Markup comes with the "Save / bookmark" feature:
+   <button class="save-btn" aria-pressed="false"><x-icon name="heart" /></button> */
+
+.save-btn {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--ink-70);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.save-btn:active {
+    transform: scale(0.9);
+}
+
+.save-btn[aria-pressed="true"] {
+    color: var(--brand);
+}
+
+.save-btn[aria-pressed="true"] .icon {
+    fill: var(--brand);
+    animation: heart-pop 0.45s var(--ease-spring);
+}
+
+@keyframes heart-pop {
+    0%   { transform: scale(0.5); }
+    100% { transform: scale(1); }
+}
+
+
+/* A9. TOAST MESSAGE (slides up, with a countdown bar) ----------------------- */
+
+.toast {
+    overflow: hidden;
+    animation: toast-in 0.5s var(--ease-spring) both;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.toast__progress {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.55);
+    transform-origin: left;
+    animation: toast-countdown 5s linear both;   /* same 5 s as app.js */
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(120%) scale(0.95); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes toast-countdown {
+    to { transform: scaleX(0); }
+}
+
+
+/* A10. SCROLL PROGRESS BAR (thin red line at the very top) ------------------ */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    width: 100%;
+    height: 3px;
+    background: var(--brand);
+    transform: scaleX(var(--progress, 0));
+    transform-origin: left;
+    pointer-events: none;
+}
+
+
+/* A11. BACK TO TOP BUTTON --------------------------------------------------- */
+
+.to-top {
+    position: fixed;
+    right: 16px;
+    bottom: 24px;
+    z-index: 45;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s var(--ease-spring), background-color 0.2s;
+}
+
+.to-top.is-shown {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.to-top:hover {
+    background: var(--brand);
+}
+
+.to-top:hover .icon {
+    animation: nudge-up 0.6s ease infinite alternate;
+}
+
+/* Keep it above a toast when both are on screen */
+body:has(.toast) .to-top {
+    bottom: 104px;
+}
+
+
+/* A12. SMOOTH PAGE TRANSITIONS ----------------------------------------------
+   Chrome / Edge: pages cross-fade when you click a link.
+   Other browsers: the page content fades in. */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
+main,
+.npo__content {
+    animation: fade-in 0.45s ease both;
+}
+
+
+/* A13. HEADER SHADOW ON SCROLL ---------------------------------------------- */
+
+.site-header {
+    transition: box-shadow 0.3s, background-color 0.3s;
+}
+
+.site-header.is-scrolled {
+    box-shadow: 0 10px 30px -20px rgba(26, 26, 26, 0.45);
+}
+
+
+/* A14. BUTTON PRESS AND RIPPLE ---------------------------------------------- */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.25;
+    transform: scale(0);
+    animation: ripple 0.6s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes ripple {
+    to { transform: scale(2.5); opacity: 0; }
+}
+
+
+/* A15. ARROW NUDGE ON HOVER ------------------------------------------------- */
+
+.icon--nudge {
+    transition: transform 0.25s var(--ease-out);
+}
+
+a:hover .icon--nudge,
+button:hover .icon--nudge {
+    transform: translateX(4px);
+}
+
+a:hover .icon--arrow-up-right.icon--nudge {
+    transform: translate(2px, -2px);
+}
+
+
+/* A16. MOBILE MENU SLIDE-DOWN (+ the menu icon turning into an X, icons.css) */
+
+.mobile-nav.is-open,
+.sidebar.is-open {
+    animation: drop-in 0.3s var(--ease-out) both;
+}
+
+@keyframes drop-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
+
+
+/* A17. SUCCESS TICK DRAW + TIMELINE STEPS ----------------------------------- */
+
+.success-banner {
+    animation: pop-in 0.6s var(--ease-spring) both;
+}
+
+.icon--draw path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: draw 0.6s 0.35s ease-out forwards;
+}
+
+.timeline__item {
+    animation: slide-in 0.5s var(--ease-out) both;
+}
+
+.timeline__item:nth-child(2) { animation-delay: 0.15s; }
+.timeline__item:nth-child(3) { animation-delay: 0.3s; }
+
+.timeline__item.is-current .timeline__dot {
+    animation: ring-pulse 1.8s ease-out infinite;
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes pop-in {
+    from { opacity: 0; transform: scale(0.94); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes slide-in {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes ring-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.35); }
+    100% { box-shadow: 0 0 0 10px rgba(180, 83, 9, 0); }
+}
+
+
+/* A18. "ONLY 3 SLOTS LEFT" LIVE DOT ----------------------------------------- */
+
+.slots--low {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.slots--low::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: live-dot 1.6s ease-out infinite;
+}
+
+@keyframes live-dot {
+    0%   { box-shadow: 0 0 0 0 rgba(180, 83, 9, 0.5); }
+    100% { box-shadow: 0 0 0 8px rgba(180, 83, 9, 0); }
+}
+
+
+/* A19. AI SPARKLE TWINKLE + PULSE ------------------------------------------- */
+
+.icon--twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.icon--pulse {
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 70%, 100% { transform: none; }
+    80%           { transform: scale(1.25) rotate(12deg); }
+    90%           { transform: scale(0.95) rotate(-6deg); }
+}
+
+@keyframes pulse {
+    50% { transform: scale(1.2); opacity: 0.6; }
+}
+
+
+/* A20. BUTTON SPINNER (while a form is sending) ----------------------------- */
+
+.icon--spin {
+    animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+
+/* SHARED KEYFRAMES ----------------------------------------------------------- */
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes nudge-up {
+    to { transform: translateY(-3px); }
+}
+
+
+/* 98. PRINT: show everything, no animation ---------------------------------- */
+
+@media print {
+    .reveal,
+    [data-split] {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+    }
+
+    .scroll-progress,
+    .to-top,
+    .ai-loading {
+        display: none !important;
+    }
+}
+
+
+/* 99. REDUCE MOTION: turn every animation off ------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+    .js [data-split]:not(.is-split) {
+        visibility: visible;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}

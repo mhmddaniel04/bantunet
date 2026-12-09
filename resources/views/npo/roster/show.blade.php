@@ -8,12 +8,12 @@
     $hoursTotal = (float) $volunteers->where('attended', true)->sum('hours_volunteered');
 @endphp
 
-    <a href="{{ route('npo.events.index') }}" class="back-link">← Back to my initiatives</a>
+    <a href="{{ route('npo.events.index') }}" class="back-link"><x-icon name="arrow-left" /> Back to my initiatives</a>
 
     <x-page-header eyebrow="Volunteer list" :title="$event->title"
                    :lead="$event->event_date->format('l, j F Y').' · '.$event->timeRange().' · '.$event->location">
-        <a href="{{ route('npo.events.roster.export', $event) }}" class="btn btn--secondary btn--sm">⬇ Excel (CSV)</a>
-        <a href="{{ route('npo.events.roster.print', $event) }}" class="btn btn--secondary btn--sm" target="_blank">🖨 Sign-in sheet / PDF</a>
+        <a href="{{ route('npo.events.roster.export', $event) }}" class="btn btn--secondary btn--sm"><x-icon name="download" /> Excel (CSV)</a>
+        <a href="{{ route('npo.events.roster.print', $event) }}" class="btn btn--secondary btn--sm" target="_blank"><x-icon name="printer" /> Sign-in sheet / PDF</a>
     </x-page-header>
 
     <div class="stats">

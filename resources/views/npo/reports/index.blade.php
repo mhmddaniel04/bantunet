@@ -5,8 +5,8 @@
 @section('content')
     <x-page-header eyebrow="Reports" title="Volunteer engagement report"
                    lead="Impact numbers for your board, funders and annual report.">
-        <a href="{{ route('npo.reports.export', $filters) }}" class="btn btn--secondary btn--sm">⬇ Excel (CSV)</a>
-        <a href="{{ route('npo.reports.print', $filters) }}" class="btn btn--secondary btn--sm" target="_blank">🖨 Print / PDF</a>
+        <a href="{{ route('npo.reports.export', $filters) }}" class="btn btn--secondary btn--sm"><x-icon name="download" /> Excel (CSV)</a>
+        <a href="{{ route('npo.reports.print', $filters) }}" class="btn btn--secondary btn--sm" target="_blank"><x-icon name="printer" /> Print / PDF</a>
     </x-page-header>
 
     {{-- Period & category --}}

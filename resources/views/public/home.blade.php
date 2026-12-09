@@ -9,7 +9,7 @@
         <div class="container hero__grid">
             <div>
                 <p class="eyebrow">Volunteer matching for Malaysia</p>
-                <h1 class="hero__title">Find where your skills <em>matter most.</em></h1>
+                <h1 class="hero__title" data-split>Find where your skills <em>matter most.</em></h1>
                 <p class="hero__lead">
                     BantuNet connects you with registered non-profits across Malaysia.
                     Browse initiatives near you, or let Smart AI Match recommend the ones
@@ -23,13 +23,16 @@
 
             <div class="card hero__stats">
                 @foreach ([
-                    [$stats['open_events'], 'initiatives open for volunteers'],
-                    [$stats['organizations'], 'non-profit organisations on BantuNet'],
-                    [$stats['volunteers_placed'], 'volunteers placed so far'],
-                ] as [$value, $label])
+                    [$stats['open_events'], 'initiatives open for volunteers', 'calendar'],
+                    [$stats['organizations'], 'non-profit organisations on BantuNet', 'building-2'],
+                    [$stats['volunteers_placed'], 'volunteers placed so far', 'users'],
+                ] as [$value, $label, $icon])
                     <div class="hero-stat">
-                        <p class="hero-stat__value">{{ number_format($value) }}</p>
-                        <p class="hero-stat__label">{{ $label }}</p>
+                        <x-icon-chip :name="$icon" />
+                        <div>
+                            <p class="hero-stat__value" data-count="{{ $value }}">{{ number_format($value) }}</p>
+                            <p class="hero-stat__label">{{ $label }}</p>
+                        </div>
                     </div>
                 @endforeach
             </div>
@@ -44,7 +47,7 @@
                     <p class="eyebrow">Happening soon</p>
                     <h2 class="section-title">Featured initiatives</h2>
                 </div>
-                <a href="{{ route('events.index') }}" class="link">See all initiatives →</a>
+                <a href="{{ route('events.index') }}" class="link">See all initiatives <x-icon name="arrow-right" class="icon--nudge" /></a>
             </div>
 
             @if ($featured->isEmpty())
@@ -69,12 +72,15 @@
 
             <div class="steps">
                 @foreach ([
-                    ['Tell us about you', 'Share your skills, causes you care about and when you are free.'],
-                    ['Get matched', 'Our AI compares your profile with every open initiative and ranks the best fits.'],
-                    ['Apply & track', 'Apply in minutes — no account needed — and follow your status with a tracking code.'],
-                ] as [$title, $text])
+                    ['Tell us about you', 'Share your skills, causes you care about and when you are free.', 'user'],
+                    ['Get matched', 'Our AI compares your profile with every open initiative and ranks the best fits.', 'sparkles'],
+                    ['Apply & track', 'Apply in minutes — no account needed — and follow your status with a tracking code.', 'circle-check'],
+                ] as [$title, $text, $icon])
                     <div class="step">
-                        <p class="step__number">0{{ $loop->iteration }}</p>
+                        <div class="step__top">
+                            <x-icon-chip :name="$icon" />
+                            <p class="step__number">0{{ $loop->iteration }}</p>
+                        </div>
                         <h3 class="step__title">{{ $title }}</h3>
                         <p class="step__text">{{ $text }}</p>
                     </div>
@@ -96,7 +102,7 @@
             <div class="category-grid">
                 @foreach ($categories as $category)
                     <a href="{{ route('events.index', ['category' => $category->slug]) }}" class="category-tile">
-                        <span class="category-tile__name">{{ $category->name }}</span>
+                        <span class="category-tile__name">{{ $category->name }} <x-icon name="arrow-right" size="16" tone="brand" class="icon--nudge" /></span>
                         <span @class(['category-tile__count', 'has-events' => $category->open_events_count > 0])>
                             {{ $category->open_events_count }} open {{ Str::plural('initiative', $category->open_events_count) }}
                         </span>
@@ -117,7 +123,7 @@
                         free for registered Malaysian NPOs.
                     </p>
                 </div>
-                <a href="{{ route('register') }}" class="btn">Register your NPO</a>
+                <a href="{{ route('register') }}" class="btn">Register your NPO <x-icon name="arrow-right" class="icon--nudge" /></a>
             </div>
         </div>
     </section>

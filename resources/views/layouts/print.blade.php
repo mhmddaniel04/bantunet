@@ -8,8 +8,8 @@
         <div class="print-toolbar">
             <span>Tip: choose <strong>“Save as PDF”</strong> as the printer, and turn on <strong>Background graphics</strong> for coloured charts.</span>
             <span>
-                <a href="@yield('back_url', route('npo.dashboard'))" class="btn btn--ghost btn--sm">← Back</a>
-                <button type="button" class="btn btn--primary btn--sm" onclick="window.print()">🖨 Print / Save as PDF</button>
+                <a href="@yield('back_url', route('npo.dashboard'))" class="btn btn--ghost btn--sm"><x-icon name="arrow-left" /> Back</a>
+                <button type="button" class="btn btn--primary btn--sm" onclick="window.print()"><x-icon name="printer" /> Print / Save as PDF</button>
             </span>
         </div>
 

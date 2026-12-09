@@ -17,7 +17,7 @@ class ApplicationController extends Controller
 {
     private const SORT_OPTIONS = [
         'newest' => 'Newest first',
-        'fit'    => '🧠 Best AI fit first',
+        'fit'    => 'Best AI fit first',
     ];
 
     public function __construct(private ApplicationService $applications)

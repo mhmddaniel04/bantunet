@@ -1,6 +1,6 @@
 {{--
     Usage: <x-event-card :event="$event" />
-    Optional: :similarity="0.87" shows "🧠 87% similar" (used by "You may also like").
+    Optional: :similarity="0.87" shows "87% similar" with a sparkles icon (used by "You may also like").
 --}}
 @props(['event', 'similarity' => null])
 
@@ -20,17 +20,20 @@
         <span class="event-card__tag">{{ $event->category->name }}</span>
 
         @if ($event->is_featured)
-            <span class="event-card__tag event-card__tag--featured">★ Featured</span>
+            <span class="event-card__tag event-card__tag--featured"><x-icon name="star" size="13" /> Featured</span>
         @endif
     </a>
 
     <div class="event-card__body">
-        <p class="event-card__meta">{{ $event->event_date->format('D, j M Y') }} · {{ $event->state }}</p>
+        <p class="event-card__meta">
+            <span><x-icon name="calendar" size="15" tone="brand" /> {{ $event->event_date->format('D, j M Y') }}</span>
+            <span><x-icon name="map-pin" size="15" tone="brand" /> {{ $event->state }}</span>
+        </p>
         <h3 class="event-card__title"><a href="{{ $url }}">{{ $event->title }}</a></h3>
-        <p class="event-card__org">by {{ $event->organization->org_name }}</p>
+        <p class="event-card__org"><x-icon name="building-2" size="14" /> {{ $event->organization->org_name }}</p>
 
         @if ($similarity !== null)
-            <p class="event-card__similar">🧠 {{ round((float) $similarity * 100) }}% similar</p>
+            <p class="event-card__similar"><x-icon name="sparkles" size="15" class="icon--twinkle" /> {{ round((float) $similarity * 100) }}% similar</p>
         @endif
 
         <p class="event-card__excerpt">{{ $event->description }}</p>
@@ -49,6 +52,6 @@
 
     <div class="event-card__footer">
         <x-slots :event="$event" />
-        <a href="{{ $url }}" class="btn btn--primary btn--sm">View details</a>
+        <a href="{{ $url }}" class="btn btn--primary btn--sm">View details <x-icon name="arrow-right" class="icon--nudge" /></a>
     </div>
 </article>

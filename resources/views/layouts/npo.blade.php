@@ -13,7 +13,8 @@
         <header class="topbar">
             <x-logo size="sm" :href="route('npo.dashboard')" />
             <button type="button" class="btn btn--ghost" data-toggle="#sidebar" aria-controls="sidebar" aria-expanded="false">
-                ☰ Menu
+                <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+                Menu
             </button>
         </header>
 

@@ -2,6 +2,13 @@
    BantuNet — small UI helpers (plain JavaScript, no build step)
    ========================================================================== */
 
+/* Icons used by JavaScript (same Lucide drawings as <x-icon>) */
+const ICON_ATTRS = 'width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+const ICONS = {
+    loader: `<svg class="icon icon--spin" ${ICON_ATTRS}><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`,
+    sparkles: `<svg class="icon icon--brand" ${ICON_ATTRS}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>`,
+};
+
 document.addEventListener('DOMContentLoaded', () => {
 
     /* 1. Flash toasts: hide after 5 seconds, or when × is clicked */
@@ -70,13 +77,23 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* 8. Show a "working" label while a slow form submits:  <button data-loading-text="Matching..."> */
+    /* 8. Show a spinner + "working" label while a slow form submits:  <button data-loading-text="Matching..."> */
     document.querySelectorAll('form').forEach((form) => {
         form.addEventListener('submit', () => {
             const button = form.querySelector('[data-loading-text]');
             if (!button) return;
-            button.textContent = button.dataset.loadingText;
+            button.dataset.originalHtml = button.innerHTML;
+            button.innerHTML = `${ICONS.loader} <span>${button.dataset.loadingText}</span>`;
             button.disabled = true;
+        });
+    });
+
+    // Coming back with the browser's Back button: put the button back to normal
+    window.addEventListener('pageshow', (event) => {
+        if (!event.persisted) return;
+        document.querySelectorAll('[data-loading-text][data-original-html]').forEach((button) => {
+            button.innerHTML = button.dataset.originalHtml;
+            button.disabled = false;
         });
     });
 
@@ -86,10 +103,10 @@ document.addEventListener('DOMContentLoaded', () => {
         button.addEventListener('click', async () => {
             const form = button.closest('form');
             const output = document.querySelector(button.dataset.output);
-            const originalLabel = button.textContent;
+            const originalLabel = button.innerHTML;
 
             button.disabled = true;
-            button.textContent = '🧠 Thinking…';
+            button.innerHTML = `${ICONS.loader} Thinking…`;
 
             try {
                 const response = await fetch(button.dataset.aiSuggest, {
@@ -127,16 +144,17 @@ document.addEventListener('DOMContentLoaded', () => {
                     box.closest('.check')?.classList.add('is-suggested');
                 });
 
-                output.textContent = `✨ AI suggests: ${data.category.name} (${data.category.score}%) · `
+                output.textContent = `AI suggests: ${data.category.name} (${data.category.score}%) · `
                     + data.skills.map((s) => `${s.name} (${s.score}%)`).join(', ')
                     + '. Review and adjust before saving.';
+                output.insertAdjacentHTML('afterbegin', `${ICONS.sparkles} `);
                 output.className = 'ai-suggest__result is-success';
             } catch (error) {
                 output.textContent = error.message;
                 output.className = 'ai-suggest__result is-error';
             } finally {
                 button.disabled = false;
-                button.textContent = originalLabel;
+                button.innerHTML = originalLabel;
             }
         });
     });

@@ -1,0 +1,205 @@
+/* ==========================================================================
+   BantuNet icons
+   Style: bold red line icons (Option 2) + red icons in pink chips (Option 4).
+   The SVGs come from resources/views/components/icon.blade.php
+   ========================================================================== */
+
+/* 1. BASE ------------------------------------------------------------------- */
+
+.icon {
+    display: inline-block;
+    flex-shrink: 0;
+    vertical-align: -0.2em;
+}
+
+.icon--brand {
+    color: var(--brand);
+}
+
+/* Anything that holds an icon + text lines them up neatly */
+.btn,
+.chip,
+.badge,
+.ai-badge,
+.back-link,
+.breadcrumb a,
+.site-nav__link,
+.mobile-nav__link,
+.event-card__tag,
+.verified,
+.th-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Icons inside normal text (links, eyebrows, alerts) just sit on the line */
+.link .icon,
+.eyebrow .icon,
+.alert .icon {
+    margin-right: 2px;
+}
+
+.event-card__similar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+
+/* 2. ICON CHIPS (Option 4) ------------------------------------------------- */
+
+.icon-chip {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    color: var(--brand);
+}
+
+.icon-chip--sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+}
+
+/* On dark sections (How it works) */
+.section-block--dark .icon-chip {
+    background: rgba(196, 30, 46, 0.18);
+    color: #FF8A95;
+}
+
+
+/* 3. WHERE ICONS SIT ------------------------------------------------------- */
+
+/* Initiative cards: date / state line */
+.event-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+}
+
+.event-card__meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.event-card__org {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.event-card__tag {
+    gap: 4px;
+}
+
+/* Home hero stats: chip on the left, number on the right */
+.hero-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* How it works: chip + step number on one row */
+.step__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+/* Category tiles: arrow after the name */
+.category-tile__name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* NPO dashboard stat cards: label on the left, chip on the right */
+.stat__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* NPO sidebar links: icon then text */
+.nav-link {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.nav-link .icon {
+    opacity: 0.85;
+}
+
+.nav-link.is-active .icon {
+    opacity: 1;
+}
+
+.nav-link__soon {
+    margin-left: auto;
+}
+
+.verified {
+    gap: 5px;
+}
+
+/* Tracking timeline and dashboard checklist: icon inside the dot */
+.timeline__dot .icon,
+.checklist__dot .icon {
+    display: block;
+}
+
+/* Toasts */
+.toast {
+    align-items: center;
+}
+
+.toast__icon {
+    flex-shrink: 0;
+}
+
+.toast__close {
+    display: grid;
+    place-items: center;
+}
+
+/* AI suggestion result on the initiative form */
+.ai-suggest__result .icon {
+    margin-right: 2px;
+}
+
+
+/* 4. MENU ICON (three bars that turn into an X when the menu is open) ------ */
+
+.menu-icon {
+    position: relative;
+    display: inline-block;
+    width: 18px;
+    height: 14px;
+}
+
+.menu-icon span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s ease, opacity 0.2s ease, top 0.3s ease;
+}
+
+.menu-icon span:nth-child(1) { top: 0; }
+.menu-icon span:nth-child(2) { top: 6px; }
+.menu-icon span:nth-child(3) { top: 12px; }
+
+[aria-expanded="true"] .menu-icon span:nth-child(1) { top: 6px; transform: rotate(45deg); }
+[aria-expanded="true"] .menu-icon span:nth-child(2) { opacity: 0; }
+[aria-expanded="true"] .menu-icon span:nth-child(3) { top: 6px; transform: rotate(-45deg); }

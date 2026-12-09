@@ -53,7 +53,7 @@
                         <tr>
                             <th>Volunteer</th>
                             <th>Initiative</th>
-                            <th>🧠 AI fit</th>
+                            <th><span class="th-icon"><x-icon name="sparkles" size="14" tone="brand" /> AI fit</span></th>
                             <th>Applied</th>
                             <th>Found via</th>
                             <th>Status</th>
@@ -110,7 +110,7 @@
         </div>
 
         <p class="ai-note">
-            🧠 <strong>AI fit</strong> compares each applicant’s skills & experience with the initiative using Gemini embeddings
+            <x-icon name="sparkles" size="15" tone="brand" /> <strong>AI fit</strong> compares each applicant’s skills & experience with the initiative using Gemini embeddings
             (cosine similarity). It is a guide to help you review faster — not a decision. It never uses name, age or gender.
         </p>
 

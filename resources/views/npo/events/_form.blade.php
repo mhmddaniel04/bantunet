@@ -32,7 +32,7 @@
                 <button type="button" class="btn btn--secondary btn--sm"
                         data-ai-suggest="{{ route('npo.events.suggest') }}"
                         data-output="#ai-suggest-result">
-                        Suggest category & skills with AI
+                    <x-icon name="sparkles" class="icon--twinkle" /> Suggest category & skills with AI
                 </button>
                 <p id="ai-suggest-result" class="ai-suggest__result" aria-live="polite">
                     Write the title and description, then let AI choose the category and skills for you.

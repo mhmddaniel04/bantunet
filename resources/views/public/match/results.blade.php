@@ -25,10 +25,10 @@
         <div class="container">
             <div class="results-head">
                 <span class="ai-badge">
-                    ✨ {{ $report->usedAi ? 'Gemini embeddings + pgvector' : 'Rule-based matching' }}
+                    <x-icon name="sparkles" size="14" class="icon--twinkle" /> {{ $report->usedAi ? 'Gemini embeddings + pgvector' : 'Rule-based matching' }}
                     · {{ number_format($report->responseMs) }} ms
                 </span>
-                <a href="{{ route('match.index', request()->query()) }}" class="btn btn--secondary btn--sm">✎ Edit my answers</a>
+                <a href="{{ route('match.index', request()->query()) }}" class="btn btn--secondary btn--sm"><x-icon name="pencil" /> Edit my answers</a>
             </div>
 
             <h1 class="page-title" style="margin-top: 16px;">

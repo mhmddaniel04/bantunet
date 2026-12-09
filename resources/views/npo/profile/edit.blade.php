@@ -25,7 +25,7 @@
                     <div>
                         <h2 class="card__title">{{ $organization->org_name }}</h2>
                         @if ($organization->is_verified)
-                            <span class="badge badge--approved">✓ ROS verified</span>
+                            <span class="badge badge--approved"><x-icon name="badge-check" size="13" /> ROS verified</span>
                         @else
                             <span class="badge badge--pending">Not yet verified</span>
                         @endif

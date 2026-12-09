@@ -2,11 +2,11 @@
     $organization = auth()->user();
 
     $navigation = [
-        ['label' => 'Overview',           'route' => 'npo.dashboard',          'active' => 'npo.dashboard'],
-        ['label' => 'My Initiatives',     'route' => 'npo.events.index',       'active' => 'npo.events.*'],
-        ['label' => 'Applications',       'route' => 'npo.applications.index', 'active' => 'npo.applications.*'],
-        ['label' => 'Reports',            'route' => 'npo.reports.index',      'active' => 'npo.reports.*'],
-        ['label' => 'Profile & settings', 'route' => 'npo.profile.edit',       'active' => 'npo.profile.*'],
+        ['label' => 'Overview',           'route' => 'npo.dashboard',          'active' => 'npo.dashboard',        'icon' => 'layout-dashboard'],
+        ['label' => 'My Initiatives',     'route' => 'npo.events.index',       'active' => 'npo.events.*',         'icon' => 'calendar'],
+        ['label' => 'Applications',       'route' => 'npo.applications.index', 'active' => 'npo.applications.*',   'icon' => 'inbox'],
+        ['label' => 'Reports',            'route' => 'npo.reports.index',      'active' => 'npo.reports.*',        'icon' => 'bar-chart'],
+        ['label' => 'Profile & settings', 'route' => 'npo.profile.edit',       'active' => 'npo.profile.*',        'icon' => 'settings'],
     ];
 @endphp
 
@@ -25,7 +25,7 @@
         </div>
 
         @if ($organization->is_verified)
-            <span class="verified">✓ ROS verified</span>
+            <span class="verified"><x-icon name="badge-check" size="13" /> ROS verified</span>
         @endif
     </a>
 
@@ -33,17 +33,18 @@
         @foreach ($navigation as $item)
             <a href="{{ route($item['route']) }}"
                @class(['nav-link', 'is-active' => request()->routeIs($item['active'])])>
+                <x-icon :name="$item['icon']" />
                 {{ $item['label'] }}
             </a>
         @endforeach
     </nav>
 
     <div class="sidebar__footer">
-        <a href="{{ route('home') }}" class="nav-link">← View public site</a>
+        <a href="{{ route('home') }}" class="nav-link"><x-icon name="arrow-left" /> View public site</a>
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="nav-link nav-link--danger">Sign out</button>
+            <button type="submit" class="nav-link nav-link--danger"><x-icon name="log-out" /> Sign out</button>
         </form>
     </div>
 </div>

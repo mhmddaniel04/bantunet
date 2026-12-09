@@ -6,7 +6,7 @@
     <section class="section-block section-block--tight">
         <div class="container">
             <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('events.show', $event) }}">← Back to initiative</a>
+                <a href="{{ route('events.show', $event) }}"><x-icon name="arrow-left" /> Back to initiative</a>
             </nav>
 
             <div class="apply-layout">
@@ -22,7 +22,7 @@
                     @enderror
 
                     @if ($source === \App\Models\Submission::SOURCE_SMART_MATCH)
-                        <p class="alert alert--success">✨ Recommended for you by Smart AI Match ({{ number_format($matchScore) }}% match)</p>
+                        <p class="alert alert--success"><x-icon name="sparkles" class="icon--twinkle" /> Recommended for you by Smart AI Match ({{ number_format($matchScore) }}% match)</p>
                     @endif
 
                     <form method="POST" action="{{ route('events.apply.store', $event) }}"

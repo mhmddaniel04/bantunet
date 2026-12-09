@@ -14,7 +14,7 @@
 
     <section class="page-hero">
         <div class="container">
-            <span class="ai-badge">✨ Smart AI Match</span>
+            <span class="ai-badge"><x-icon name="sparkles" size="14" class="icon--twinkle" /> Smart AI Match</span>
             <h1 class="page-title">Find initiatives that fit you</h1>
             <p class="lead">
                 Tell us a little about yourself. Our AI reads your answers, compares them with every open
@@ -26,7 +26,7 @@
     <section class="section-block section-block--tight">
         <div class="container match-layout">
 
-            <form method="GET" action="{{ route('match.results') }}" class="card">
+            <form method="GET" action="{{ route('match.results') }}" class="card" data-ai-loading="#ai-loading">
 
                 <section class="form-section">
                     <h2 class="form-section__title">1. Tell us about yourself</h2>
@@ -77,7 +77,7 @@
                 </section>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn btn--primary" data-loading-text="Finding your matches…">✨ Find my matches</button>
+                    <button type="submit" class="btn btn--primary" data-loading-text="Finding your matches…"><x-icon name="sparkles" /> Find my matches</button>
                 </div>
             </form>
 
@@ -95,4 +95,24 @@
             </aside>
         </div>
     </section>
+
+    {{-- Shown while Gemini is matching (A6: AI thinking skeleton) --}}
+    <div id="ai-loading" class="ai-loading" hidden role="status" aria-live="polite">
+        <div class="ai-loading__box">
+            <p class="ai-loading__msg">
+                <x-icon name="sparkles" size="20" class="icon--pulse" />
+                <span data-ai-messages="Reading your answers…|Comparing with every open initiative…|Checking skills, cause and location…|Ranking your best matches…">Reading your answers…</span>
+            </p>
+            @for ($i = 0; $i < 3; $i++)
+                <div class="skeleton-card">
+                    <div class="skeleton skeleton--media"></div>
+                    <div class="skeleton-card__lines">
+                        <div class="skeleton skeleton--line"></div>
+                        <div class="skeleton skeleton--line"></div>
+                        <div class="skeleton skeleton--line skeleton--short"></div>
+                    </div>
+                </div>
+            @endfor
+        </div>
+    </div>
 @endsection

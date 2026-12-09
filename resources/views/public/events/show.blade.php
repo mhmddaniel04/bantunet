@@ -23,7 +23,7 @@
     <section class="section-block section-block--tight">
         <div class="container">
             <nav class="breadcrumb" aria-label="Breadcrumb">
-                <a href="{{ route('events.index') }}">← All initiatives</a>
+                <a href="{{ route('events.index') }}"><x-icon name="arrow-left" /> All initiatives</a>
             </nav>
 
             <div class="event-detail">
@@ -54,7 +54,7 @@
                             {{ $event->category->name }}
                         </a>
                         @if ($event->is_featured)
-                            <span class="chip">★ Featured</span>
+                            <span class="chip"><x-icon name="star" size="13" tone="brand" /> Featured</span>
                         @endif
                     </div>
 
@@ -64,7 +64,7 @@
                         <x-org-avatar :organization="$organization" size="sm" dark />
                         by <strong>{{ $organization->org_name }}</strong>
                         @if ($organization->is_verified)
-                            <span class="badge badge--approved">✓ ROS verified</span>
+                            <span class="badge badge--approved"><x-icon name="badge-check" size="13" /> ROS verified</span>
                         @endif
                     </p>
 
@@ -108,7 +108,7 @@
                                 <dt>Location</dt>
                                 <dd>
                                     {{ $event->location }}, {{ $event->state }}<br>
-                                    <a href="{{ $mapUrl }}" class="link" target="_blank" rel="noopener">Open in Google Maps ↗</a>
+                                    <a href="{{ $mapUrl }}" class="link" target="_blank" rel="noopener">Open in Google Maps <x-icon name="arrow-up-right" class="icon--nudge" /></a>
                                 </dd>
                             </div>
                             <div>
@@ -145,7 +145,7 @@
                         @endif
 
                         @if ($organization->website)
-                            <a href="{{ $organization->website }}" class="link" target="_blank" rel="noopener nofollow">Visit website ↗</a>
+                            <a href="{{ $organization->website }}" class="link" target="_blank" rel="noopener nofollow">Visit website <x-icon name="arrow-up-right" class="icon--nudge" /></a>
                         @endif
                     </div>
                 </aside>
@@ -155,10 +155,10 @@
             @if ($similarEvents->isNotEmpty())
                 <div class="section-head" style="margin-top: 64px;">
                     <div>
-                        <p class="eyebrow">🧠 Recommended by AI</p>
+                        <p class="eyebrow"><x-icon name="sparkles" size="14" class="icon--twinkle" /> Recommended by AI</p>
                         <h2 class="section-title">You may also like</h2>
                     </div>
-                    <a href="{{ route('match.index') }}" class="link">Get personal matches →</a>
+                    <a href="{{ route('match.index') }}" class="link">Get personal matches <x-icon name="arrow-right" class="icon--nudge" /></a>
                 </div>
 
                 <div class="event-grid">
