@@ -753,3 +753,18 @@ img.org-avatar {
     background: var(--ink);
     color: var(--cream);
 }
+
+
+
+/* 12. PHOTO CREDIT (added for sample photos) -------------------------------- */
+
+.photo-credit {
+    margin-top: 8px;
+    color: var(--ink-50);
+    font-size: 11px;
+}
+
+.photo-credit a:hover {
+    color: var(--brand);
+    text-decoration: underline;
+}

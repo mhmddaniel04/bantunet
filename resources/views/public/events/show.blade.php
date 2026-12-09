@@ -38,6 +38,17 @@
                         @endif
                     </div>
 
+                    @if ($event->imageUrl() && $event->image_credit)
+                        <p class="photo-credit">
+                            Photo:
+                            @if ($event->image_source_url)
+                                <a href="{{ $event->image_source_url }}" target="_blank" rel="noopener nofollow">{{ $event->image_credit }}</a>
+                            @else
+                                {{ $event->image_credit }}
+                            @endif
+                        </p>
+                    @endif
+
                     <div class="chips event-detail__tags">
                         <a href="{{ route('events.index', ['category' => $event->category->slug]) }}" class="chip">
                             {{ $event->category->name }}

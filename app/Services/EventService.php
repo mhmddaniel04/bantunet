@@ -25,6 +25,9 @@ class EventService
 
     private const IMAGE_FOLDER = 'events';
 
+    /** Sample photos shared by many initiatives (see SampleDataSeeder) — never delete these. */
+    private const SHARED_IMAGE_FOLDER = 'events/sample/';
+
     public function __construct(private EventEmbeddingService $embeddings)
     {
     }
@@ -85,6 +88,10 @@ class EventService
             if ($image || $removeImage) {
                 $this->deleteImage($event);
                 $event->image_path = $image?->store(self::IMAGE_FOLDER, 'public');
+
+                // The credit belonged to the old (sample) photo.
+                $event->image_credit = null;
+                $event->image_source_url = null;
             }
 
             $event->save();
@@ -114,7 +121,7 @@ class EventService
 
     private function deleteImage(Event $event): void
     {
-        if ($event->image_path) {
+        if ($event->image_path && ! str_starts_with($event->image_path, self::SHARED_IMAGE_FOLDER)) {
             Storage::disk('public')->delete($event->image_path);
         }
     }

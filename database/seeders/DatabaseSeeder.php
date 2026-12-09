@@ -7,20 +7,17 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Full data set:
-     *  - lookup tables (categories, skills)
-     *  - demo NPO (demo@bantunet.local / password123) with upcoming initiatives
-     *  - 10 sample NPOs with a year of initiatives and applications
+     * Presentation data set: lookup tables + 10 NPOs with exactly 60 initiatives
+     * (with photos) and ~390 applications.
      *
-     * Afterwards run: php artisan events:embed
+     * Optional extra demo account: php artisan db:seed --class=DemoSeeder
+     * Afterwards run: php artisan events:embed  and  php artisan submissions:embed
      */
     public function run(): void
     {
         $this->call([
             CategorySeeder::class,
             SkillSeeder::class,
-            DemoSeeder::class,
-            DemoSubmissionSeeder::class,
             SampleDataSeeder::class,
         ]);
     }
