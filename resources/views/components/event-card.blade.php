@@ -48,10 +48,11 @@
                 @endif
             </div>
         @endif
+
+        <x-spots-meter :event="$event" class="event-card__spots" />
     </div>
 
     <div class="event-card__footer">
-        <x-slots :event="$event" />
         <a href="{{ $url }}" class="btn btn--primary btn--sm">View details <x-icon name="arrow-right" class="icon--nudge" /></a>
     </div>
 </article>

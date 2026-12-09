@@ -158,4 +158,35 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    /* 10. Live deadline countdown in the last 48 hours:  <span data-countdown="2026-12-10T23:59:59+08:00"> */
+    const countdowns = document.querySelectorAll('[data-countdown]');
+
+    const updateCountdowns = () => {
+        countdowns.forEach((element) => {
+            const label = element.querySelector('[data-countdown-text]') ?? element;
+            const msLeft = new Date(element.dataset.countdown) - Date.now();
+
+            if (msLeft <= 0) {
+                label.textContent = 'Applications closed';
+                element.classList.remove('is-urgent');
+                return;
+            }
+
+            const minutes = Math.floor(msLeft / 60000);
+            const days = Math.floor(minutes / 1440);
+            const hours = Math.floor((minutes % 1440) / 60);
+            const mins = minutes % 60;
+
+            label.textContent = days > 0
+                ? `Closes in ${days}d ${hours}h`
+                : `Closes in ${hours}h ${mins}m`;
+            element.classList.add('is-urgent');
+        });
+    };
+
+    if (countdowns.length) {
+        updateCountdowns();
+        setInterval(updateCountdowns, 30000);
+    }
 });

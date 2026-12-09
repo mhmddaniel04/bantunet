@@ -25,15 +25,12 @@
             <span>{{ $event->category->name }}</span>
         </p>
         <h3 class="match-card__title"><a href="{{ $detailUrl }}">{{ $event->title }}</a></h3>
-        <p class="event-card__org">by {{ $event->organization->org_name }} · <x-slots :event="$event" /></p>
+        <p class="event-card__org"><x-icon name="building-2" size="14" /> {{ $event->organization->org_name }}</p>
 
-        @if ($result->reasons)
-            <ul class="reasons">
-                @foreach ($result->reasons as $reason)
-                    <li>{{ $reason }}</li>
-                @endforeach
-            </ul>
-        @endif
+        <x-spots-meter :event="$event" class="match-card__spots" />
+
+        {{-- Explainable AI: which answers matched and how much each added --}}
+        <x-match-why :result="$result" />
     </div>
 
     <div class="match-card__score">

@@ -117,7 +117,7 @@
                             </div>
                             <div>
                                 <dt>Volunteers</dt>
-                                <dd><x-slots :event="$event" /></dd>
+                                <dd><x-spots-meter :event="$event" /></dd>
                             </div>
                         </dl>
 

@@ -132,43 +132,100 @@ class MatchingService
             }
         }
 
+        $factors = $this->factors($event, $parts, $weights, $weightSum, $matchedSkills, $category, $profile);
+
         return new MatchResult(
             event: $event,
             score: $weightSum > 0 ? $total / $weightSum : 0.0,
             semantic: $parts['semantic'],
             breakdown: $parts,
-            reasons: $this->reasons($event, $parts, $matchedSkills),
+            reasons: collect($factors)->where('state', '!=', 'miss')->pluck('detail')->all(),
+            factors: $factors,
         );
     }
 
-    private function reasons(Event $event, array $parts, Collection $matchedSkills): array
-    {
+    /**
+     * "Why this match?": one row per part the volunteer answered.
+     * points = weight × value ÷ total weight × 100, so all rows add up to the final match %.
+     */
+    private function factors(
+        Event $event,
+        array $parts,
+        array $weights,
+        float $weightSum,
+        Collection $matchedSkills,
+        ?Category $category,
+        array $profile,
+    ): array {
         $thresholds = config('bantunet.matching.reasons');
-        $reasons = [];
+        $dayWord = $event->dayType() === 'Weekends' ? 'weekend' : 'weekday';
+        $factors = [];
 
-        if ($parts['semantic'] !== null && $parts['semantic'] >= $thresholds['strong']) {
-            $reasons[] = 'Closely matches what you described';
-        } elseif ($parts['semantic'] !== null && $parts['semantic'] >= $thresholds['related']) {
-            $reasons[] = 'Related to what you described';
+        $add = function (string $key, string $label, string $short, string $detail, string $state) use (&$factors, $parts, $weights, $weightSum) {
+            $value = (float) $parts[$key];
+
+            $factors[] = [
+                'key'    => $key,
+                'label'  => $label,
+                'short'  => $short,
+                'detail' => $detail,
+                'state'  => $state,
+                'value'  => $value,
+                'points' => $weightSum > 0 ? round($weights[$key] * $value / $weightSum * 100, 1) : 0.0,
+                'max'    => $weightSum > 0 ? round($weights[$key] / $weightSum * 100, 1) : 0.0,
+            ];
+        };
+
+        // 1. Meaning (Gemini cosine similarity)
+        if ($parts['semantic'] !== null) {
+            $similarity = $parts['semantic'];
+            $percent = round($similarity * 100);
+
+            [$state, $detail] = match (true) {
+                $similarity >= $thresholds['strong']  => ['match', "Closely matches what you described ({$percent}% similar)"],
+                $similarity >= $thresholds['related'] => ['partial', "Related to what you described ({$percent}% similar)"],
+                default                               => ['miss', "Only loosely related to what you described ({$percent}% similar)"],
+            };
+
+            $add('semantic', 'Meaning (AI)', 'Fits your description', $detail, $state);
         }
 
-        if ($matchedSkills->isNotEmpty()) {
-            $reasons[] = 'Uses your skills: '.$matchedSkills->pluck('name')->implode(', ');
+        // 2. Skills
+        if ($parts['skills'] !== null) {
+            $needed = $event->skills->count();
+            $names = $matchedSkills->pluck('name');
+
+            [$state, $short, $detail] = match (true) {
+                $names->isEmpty()       => ['miss', 'Skills', 'Needs different skills: '.$event->skills->pluck('name')->take(3)->implode(', ')],
+                $parts['skills'] >= 0.5 => ['match', $names->first(), "Uses {$names->count()} of the {$needed} skills it needs: ".$names->implode(', ')],
+                default                 => ['partial', $names->first(), "Uses {$names->count()} of the {$needed} skills it needs: ".$names->implode(', ')],
+            };
+
+            $add('skills', 'Skills', $short, $detail, $state);
         }
 
-        if ($parts['category'] === 1.0) {
-            $reasons[] = 'In your chosen cause: '.$event->category->name;
+        // 3. Cause
+        if ($parts['category'] !== null) {
+            $parts['category'] === 1.0
+                ? $add('category', 'Cause', $event->category->name, 'In your chosen cause: '.$event->category->name, 'match')
+                : $add('category', 'Cause', $event->category->name, 'A different cause ('.$event->category->name.'), you chose '.$category?->name, 'miss');
         }
 
-        if ($parts['availability'] === 1.0) {
-            $reasons[] = 'Held on a '.($event->dayType() === 'Weekends' ? 'weekend' : 'weekday').' — fits your availability';
+        // 4. Availability
+        if ($parts['availability'] !== null) {
+            $parts['availability'] === 1.0
+                ? $add('availability', 'Availability', ucfirst($dayWord).'s', "Held on a {$dayWord}: fits when you are free", 'match')
+                : $add('availability', 'Availability', ucfirst($dayWord).'s', "Held on a {$dayWord}, but you are free on ".strtolower($profile['availability']), 'miss');
         }
 
-        if ($parts['state'] === 1.0) {
-            $reasons[] = 'Located in '.$event->state;
+        // 5. Location
+        if ($parts['state'] !== null) {
+            $parts['state'] === 1.0
+                ? $add('state', 'Location', $event->state, 'Located in '.$event->state, 'match')
+                : $add('state', 'Location', $event->state, 'In '.$event->state.', not '.$profile['state'], 'miss');
         }
 
-        return $reasons;
+        return $factors;
     }
 
     /** @param MatchResult[] $results */
