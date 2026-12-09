@@ -1,0 +1,388 @@
+/* ==========================================================================
+   BantuNet home page: hero (photo collage, mini Smart Match, floating stats)
+   and the Partner NPO strip. Loaded only on the home page.
+   ========================================================================== */
+
+
+/* 1. HERO BACKGROUND: soft red glow + faint heart watermark ---------------- */
+
+.hero--home {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(55% 60% at 12% 18%, rgba(196, 30, 46, 0.11), transparent 62%),
+        radial-gradient(45% 55% at 92% 85%, rgba(196, 30, 46, 0.08), transparent 60%),
+        var(--cream);
+}
+
+.hero__watermark {
+    position: absolute;
+    top: -40px;
+    right: -120px;
+    z-index: -1;
+    width: min(620px, 90vw);
+    opacity: 0.045;
+    pointer-events: none;
+}
+
+.hero__watermark path:first-child { fill: var(--ink); }
+.hero__watermark path:last-child  { fill: var(--brand); }
+
+.hero--home .hero__grid {
+    display: grid;
+    align-items: center;
+    gap: 48px;
+}
+
+.hero--home .hero__title {
+    margin-top: 18px;
+}
+
+
+/* 2. "POWERED BY GEMINI" BADGE --------------------------------------------- */
+
+.ai-badge--soft {
+    border: 1px solid var(--ink-10);
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 6px 18px -12px rgba(26, 26, 26, 0.35);
+}
+
+.ai-badge--soft .icon {
+    color: var(--brand);
+}
+
+
+/* 3. MINI SMART MATCH FORM ------------------------------------------------- */
+
+.hero-match {
+    display: grid;
+    gap: 10px;
+    max-width: 620px;
+    margin-top: 28px;
+    padding: 16px;
+    border: 1px solid var(--ink-10);
+    border-radius: 20px;
+    background: var(--white);
+    box-shadow: 0 24px 48px -28px rgba(26, 26, 26, 0.4);
+}
+
+.hero-match__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-50);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.hero-match__input,
+.hero-match select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--sand);
+    border-radius: 12px;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.hero-match__input:focus,
+.hero-match select:focus {
+    border-color: var(--brand);
+    background: var(--white);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.hero-match__options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hero-match__options .btn {
+    grid-column: 1 / -1;
+}
+
+.hero-match__try {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-50);
+    font-size: 12px;
+}
+
+.hero__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.link--muted {
+    color: var(--ink-70);
+}
+
+@media (min-width: 640px) {
+    .hero-match__options {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+    }
+
+    .hero-match__options .btn {
+        grid-column: auto;
+    }
+}
+
+
+/* 4. PHOTO COLLAGE --------------------------------------------------------- */
+
+.hero__visual {
+    position: relative;
+}
+
+.collage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.collage__photo {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    background: var(--sand);
+    box-shadow: 0 24px 44px -26px rgba(26, 26, 26, 0.5);
+    transition: rotate 0.4s var(--ease-out), scale 0.4s var(--ease-out), box-shadow 0.4s;
+    animation: photo-in 0.9s var(--ease-out) both;
+    animation-delay: calc(var(--n, 0) * 120ms + 150ms);
+}
+
+/* Slight tilt and a staggered second column, like photos on a table */
+.collage__photo:nth-child(1) { rotate: -2deg; }
+.collage__photo:nth-child(2) { rotate: 2deg;    translate: 0 28px; }
+.collage__photo:nth-child(3) { rotate: 1.5deg; }
+.collage__photo:nth-child(4) { rotate: -1.5deg; translate: 0 28px; }
+
+.collage__photo:hover {
+    z-index: 2;
+    rotate: 0deg;
+    scale: 1.03;
+    box-shadow: 0 30px 50px -24px rgba(26, 26, 26, 0.55);
+}
+
+.collage__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s var(--ease-out);
+}
+
+.collage__photo:hover img {
+    transform: scale(1.06);
+}
+
+.collage__tag {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+    overflow: hidden;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(26, 26, 26, 0.72);
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+}
+
+/* Only 1–3 photos: still looks tidy */
+.collage--1 { grid-template-columns: minmax(0, 1fr); }
+.collage--1 .collage__photo { aspect-ratio: 4 / 3; }
+
+/* No photos at all: a big soft heart */
+.collage--empty {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    grid-template-columns: none;
+    border-radius: 28px;
+    background: var(--brand-soft);
+}
+
+.collage--empty svg {
+    width: 55%;
+}
+
+.collage--empty path:first-child { fill: var(--ink); }
+.collage--empty path:last-child  { fill: var(--brand); }
+
+@keyframes photo-in {
+    from { opacity: 0; filter: blur(10px); }
+    to   { opacity: 1; filter: none; }
+}
+
+
+/* 5. FLOATING STAT CARDS --------------------------------------------------- */
+
+.float-stats {
+    display: grid;
+    gap: 10px;
+    margin-top: 44px;
+}
+
+.float-stat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border: 1px solid var(--ink-10);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 18px 36px -20px rgba(26, 26, 26, 0.45);
+    backdrop-filter: blur(8px);
+}
+
+.float-stat__value {
+    color: var(--brand);
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.float-stat__label {
+    margin-top: 4px;
+    color: var(--ink-70);
+    font-size: 12px;
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+    .float-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@keyframes bob {
+    50% { translate: 0 -8px; }
+}
+
+
+/* 6. DESKTOP LAYOUT -------------------------------------------------------- */
+
+@media (min-width: 1024px) {
+    .hero--home {
+        padding-bottom: 120px;
+    }
+
+    .hero--home .hero__grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 72px;
+    }
+
+    .hero__visual {
+        padding: 0 24px;
+    }
+
+    /* Stats float on top of the photos */
+    .float-stats {
+        position: absolute;
+        inset: 0;
+        display: block;
+        margin: 0;
+        pointer-events: none;
+    }
+
+    .float-stat {
+        position: absolute;
+        width: 230px;
+        pointer-events: auto;
+        animation: bob 6s ease-in-out infinite;
+        animation-delay: calc(var(--n, 0) * -2s);
+    }
+
+    .float-stat:nth-child(1) { top: 14%;    left: -36px; }
+    .float-stat:nth-child(2) { top: 48%;    right: -28px; }
+    .float-stat:nth-child(3) { bottom: -44px; left: 12%; }
+}
+
+
+/* 7. PARTNER NPO STRIP ----------------------------------------------------- */
+
+.partners {
+    padding: 28px 0 32px;
+    border-top: 1px solid var(--ink-10);
+    border-bottom: 1px solid var(--ink-10);
+    background: var(--white);
+}
+
+.partners__title {
+    margin-bottom: 18px;
+    color: var(--ink-50);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.partners__marquee .marquee__track {
+    gap: 16px;
+    padding: 4px 0;
+}
+
+.partner {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 20px 8px 8px;
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-pill);
+    background: var(--cream);
+    white-space: nowrap;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.partner:hover {
+    border-color: var(--brand);
+    background: var(--white);
+}
+
+.partner__name {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.partner__meta {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-50);
+    font-size: 12px;
+}
+
+.partner__meta .icon {
+    color: var(--success);
+}
+
+/* Reduce motion: no scrolling loop, swipe through the list instead */
+@media (prefers-reduced-motion: reduce) {
+    .partners__marquee {
+        overflow-x: auto;
+    }
+}

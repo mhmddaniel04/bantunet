@@ -117,6 +117,39 @@ class EventCatalogService
             ->get();
     }
 
+    /**
+     * Home page hero collage: initiatives that have a photo.
+     * Open initiatives come first, then past ones (their photos still show real activities).
+     */
+    public function heroPhotos(int $limit = 4): Collection
+    {
+        return Event::query()
+            ->with('category')
+            ->whereNotNull('image_path')
+            ->whereIn('status', [Event::STATUS_PUBLISHED, Event::STATUS_COMPLETED])
+            ->orderByRaw('CASE WHEN status = ? THEN 0 ELSE 1 END', [Event::STATUS_PUBLISHED])
+            ->orderByDesc('is_featured')
+            ->orderByDesc('event_date')
+            ->limit($limit)
+            ->get();
+    }
+
+    /**
+     * Home page "Partner NPO" strip: verified organisations first,
+     * each with how many initiatives it has published.
+     */
+    public function partners(int $limit = 12): Collection
+    {
+        return Organization::query()
+            ->withCount(['events as initiatives_count' => fn (Builder $q) =>
+                $q->whereIn('status', [Event::STATUS_PUBLISHED, Event::STATUS_COMPLETED])])
+            ->orderByDesc('is_verified')
+            ->orderByDesc('initiatives_count')
+            ->orderBy('org_name')
+            ->limit($limit)
+            ->get();
+    }
+
     /** Numbers shown in the home page hero. */
     public function platformStats(): array
     {
