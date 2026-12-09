@@ -2,6 +2,7 @@
    BantuNet features (loaded on every page)
    1. Spots left bar + deadline countdown   <x-spots-meter>
    2. "Why this match?"                      <x-match-why>
+   3. Save the date + tell a friend          <x-share-actions>
    ========================================================================== */
 
 
@@ -280,4 +281,115 @@
 @keyframes why-open {
     from { opacity: 0; transform: translateY(-6px); }
     to   { opacity: 1; transform: none; }
+}
+
+
+
+/* 3. SAVE THE DATE + TELL A FRIEND ------------------------------------------ */
+
+.share {
+    display: grid;
+    gap: 16px;
+}
+
+.detail-card__share {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--ink-10);
+}
+
+.share__label {
+    margin: 0 0 8px;
+    color: var(--ink-50);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.share__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px 5px 5px;
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+}
+
+.share-btn:hover {
+    border-color: var(--brand);
+    box-shadow: 0 6px 16px rgba(26, 26, 26, 0.08);
+    transform: translateY(-2px);
+}
+
+.share-btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+/* Pink icon chip, same style as <x-icon-chip> */
+.share-btn__icon {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand);
+    transition: transform 0.3s var(--ease-out);
+}
+
+.share-btn:hover .share-btn__icon {
+    transform: rotate(-8deg) scale(1.08);
+}
+
+.share-btn--whatsapp .share-btn__icon {
+    background: #E7F8EE;
+    color: #128C4A;
+}
+
+.share-btn--whatsapp:hover {
+    border-color: #25D366;
+}
+
+/* "Link copied!" */
+.share-btn.is-copied {
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.share-btn.is-copied .share-btn__icon {
+    background: var(--success-soft);
+    color: var(--success);
+    animation: copied-pop 0.4s var(--ease-out);
+}
+
+@keyframes copied-pop {
+    40% { transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .share-btn,
+    .share-btn__icon {
+        transition: none;
+        animation: none;
+    }
+
+    .share-btn:hover {
+        transform: none;
+    }
 }

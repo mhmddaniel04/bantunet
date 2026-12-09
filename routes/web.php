@@ -29,6 +29,9 @@ Route::get('/events', [PublicEventController::class, 'index'])->name('events.ind
 Route::get('/events/{event}', [PublicEventController::class, 'show'])
     ->whereNumber('event')
     ->name('events.show');
+Route::get('/events/{event}/calendar.ics', [PublicEventController::class, 'calendar'])
+    ->whereNumber('event')
+    ->name('events.calendar');
 
 // Smart AI Match
 Route::get('/match', [MatchController::class, 'index'])->name('match.index');

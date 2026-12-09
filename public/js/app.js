@@ -189,4 +189,67 @@ document.addEventListener('DOMContentLoaded', () => {
         updateCountdowns();
         setInterval(updateCountdowns, 30000);
     }
+
+
+    /* 11. Copy a link:  <button data-copy="https://..."><span data-copy-label>Copy link</span></button>
+           navigator.clipboard only works on HTTPS, so http://bantunet uses the older copy command. */
+    const copyText = async (text) => {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return;
+            } catch {
+                // Permission refused: fall through to the older way below
+            }
+        }
+
+        const area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.append(area);
+        area.select();
+        const copied = document.execCommand('copy');
+        area.remove();
+
+        if (!copied) throw new Error('Copy failed');
+    };
+
+    document.querySelectorAll('[data-copy]').forEach((button) => {
+        const label = button.querySelector('[data-copy-label]') ?? button;
+        const original = label.textContent;
+
+        button.addEventListener('click', async () => {
+            try {
+                await copyText(button.dataset.copy);
+            } catch {
+                window.prompt('Copy this link:', button.dataset.copy);
+                return;
+            }
+
+            label.textContent = 'Link copied!';
+            button.classList.add('is-copied');
+
+            setTimeout(() => {
+                label.textContent = original;
+                button.classList.remove('is-copied');
+            }, 2000);
+        });
+    });
+
+    /* 12. Phone share sheet:  <button data-share data-share-title data-share-text data-share-url hidden>
+           Shown only where the browser supports it (phones, on HTTPS). */
+    if (navigator.share) {
+        document.querySelectorAll('[data-share]').forEach((button) => {
+            button.hidden = false;
+            button.addEventListener('click', () => {
+                navigator.share({
+                    title: button.dataset.shareTitle,
+                    text: button.dataset.shareText,
+                    url: button.dataset.shareUrl,
+                }).catch(() => {}); // closed without sharing
+            });
+        });
+    }
 });

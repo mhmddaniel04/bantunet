@@ -101,6 +101,11 @@
                                 Remember: {{ $event->requirements }}
                             @endif
                         </div>
+
+                        {{-- NEW: Put it in their calendar, with the tracking code in the description --}}
+                        <x-share-actions :event="$event" :share="false"
+                                         :note="'Your BantuNet tracking code: '.$submission->tracking_code"
+                                         class="track-section" />
                     @endif
 
                     @if ($canWithdraw)

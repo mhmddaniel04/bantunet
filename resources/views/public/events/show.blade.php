@@ -129,6 +129,9 @@
                                 <p class="detail-card__note">No account needed · takes about 3 minutes</p>
                             @endif
                         </div>
+
+                        {{-- NEW: Save the date + tell a friend (hidden when cancelled or past) --}}
+                        <x-share-actions :event="$event" class="detail-card__share" />
                     </div>
 
                     <div class="card org-card">
