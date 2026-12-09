@@ -12,6 +12,7 @@ use App\Http\Controllers\Npo\RosterController;
 use App\Http\Controllers\Public\ApplicationController as PublicApplicationController;
 use App\Http\Controllers\Public\EventController as PublicEventController;
 use App\Http\Controllers\Public\HomeController;
+use App\Http\Controllers\Public\LocaleController;
 use App\Http\Controllers\Public\MatchController;
 use App\Http\Controllers\Public\TrackingController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,11 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', HomeController::class)->name('home');
+
+// EN | BM language switch
+Route::get('/lang/{locale}', LocaleController::class)
+    ->whereIn('locale', ['en', 'ms'])
+    ->name('locale.switch');
 
 // Browse & detail
 Route::get('/events', [PublicEventController::class, 'index'])->name('events.index');

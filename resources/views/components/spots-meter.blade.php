@@ -16,10 +16,10 @@
     $fill = $capacity ? (int) min(100, round($taken / $capacity * 100)) : null;
 
     [$spotsText, $spotsState] = match (true) {
-        $capacity === null => ["{$taken} joined · no limit", null],
-        $left === 0        => ['Fully booked', 'full'],
-        $left <= 5         => ["Only {$left} of {$capacity} ".Str::plural('spot', $capacity).' left', 'low'],
-        default            => ["{$left} of {$capacity} spots left", null],
+        $capacity === null => [__(':taken joined · no limit', ['taken' => $taken]), null],
+        $left === 0        => [__('Fully booked'), 'full'],
+        $left <= 5         => [__('Only :left of :capacity spots left', ['left' => $left, 'capacity' => $capacity]), 'low'],
+        default            => [__(':left of :capacity spots left', ['left' => $left, 'capacity' => $capacity]), null],
     };
 
     // Whole days until the last day to apply (negative = already closed)
@@ -28,11 +28,11 @@
     $closesAt = $event->closingDate()->copy()->endOfDay();
 
     [$deadlineText, $urgent] = match (true) {
-        $days < 0   => ['Applications closed', false],
-        $days === 0 => ['Closes today', true],
-        $days === 1 => ['Closes tomorrow', true],
-        $days <= 7  => ["Closes in {$days} days", $days <= 3],
-        default     => ['Apply by '.$closingDay->format('j M'), false],
+        $days < 0   => [__('Applications closed'), false],
+        $days === 0 => [__('Closes today'), true],
+        $days === 1 => [__('Closes tomorrow'), true],
+        $days <= 7  => [__('Closes in :days days', ['days' => $days]), $days <= 3],
+        default     => [__('Apply by :date', ['date' => $closingDay->translatedFormat('j M')]), false],
     };
 
     $liveCountdown = $days >= 0 && $days <= 1 && $left !== 0;
@@ -49,7 +49,12 @@
 
         @if ($left !== 0)
             <span @class(['spots__deadline', 'is-urgent' => $urgent])
-                  @if ($liveCountdown) data-countdown="{{ $closesAt->toIso8601String() }}" @endif>
+                  @if ($liveCountdown)
+                      data-countdown="{{ $closesAt->toIso8601String() }}"
+                      data-countdown-days="{{ __('Closes in :dd :hh') }}"
+                      data-countdown-hours="{{ __('Closes in :hh :mm') }}"
+                      data-countdown-closed="{{ __('Applications closed') }}"
+                  @endif>
                 <x-icon name="clock" size="14" />
                 <span data-countdown-text>{{ $deadlineText }}</span>
             </span>
@@ -57,7 +62,7 @@
     </div>
 
     @if ($fill !== null)
-        <div class="spots__bar" role="progressbar" aria-label="{{ $taken }} of {{ $capacity }} spots filled"
+        <div class="spots__bar" role="progressbar" aria-label="{{ __(':taken of :capacity spots filled', ['taken' => $taken, 'capacity' => $capacity]) }}"
              aria-valuemin="0" aria-valuemax="{{ $capacity }}" aria-valuenow="{{ $taken }}">
             <span @class(['is-low' => $spotsState === 'low', 'is-full' => $spotsState === 'full']) style="width: {{ $fill }}%"></span>
         </div>

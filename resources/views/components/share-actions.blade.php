@@ -26,7 +26,7 @@
     <div {{ $attributes->class('share') }}>
         @if ($calendar)
             <div class="share__group">
-                <p class="share__label">Save the date</p>
+                <p class="share__label">{{ __('Save the date') }}</p>
                 <div class="share__buttons">
                     <a href="{{ $links->googleCalendarUrl($event, $note) }}" class="share-btn" target="_blank" rel="noopener">
                         <span class="share-btn__icon"><x-icon name="calendar-plus" size="16" /></span>
@@ -34,7 +34,7 @@
                     </a>
                     <a href="{{ route('events.calendar', $event) }}" class="share-btn" download>
                         <span class="share-btn__icon"><x-icon name="download" size="16" /></span>
-                        Apple / Outlook
+                        {{ __('Apple / Outlook') }}
                     </a>
                 </div>
             </div>
@@ -42,15 +42,16 @@
 
         @if ($share)
             <div class="share__group">
-                <p class="share__label">Tell a friend</p>
+                <p class="share__label">{{ __('Tell a friend') }}</p>
                 <div class="share__buttons">
                     <a href="{{ $links->whatsappUrl($event) }}" class="share-btn share-btn--whatsapp" target="_blank" rel="noopener">
                         <span class="share-btn__icon"><x-icon name="message-circle" size="16" /></span>
                         WhatsApp
                     </a>
-                    <button type="button" class="share-btn" data-copy="{{ $url }}">
+                    <button type="button" class="share-btn" data-copy="{{ $url }}"
+                            data-copied="{{ __('Link copied!') }}" data-copy-prompt="{{ __('Copy this link:') }}">
                         <span class="share-btn__icon"><x-icon name="link" size="16" /></span>
-                        <span data-copy-label>Copy link</span>
+                        <span data-copy-label>{{ __('Copy link') }}</span>
                     </button>
                     {{-- Phone share sheet: app.js shows it only where the browser supports it (needs HTTPS) --}}
                     <button type="button" class="share-btn" hidden data-share
@@ -58,7 +59,7 @@
                             data-share-text="{{ $links->shareText($event, withLink: false) }}"
                             data-share-url="{{ $url }}">
                         <span class="share-btn__icon"><x-icon name="share-2" size="16" /></span>
-                        More
+                        {{ __('More') }}
                     </button>
                 </div>
             </div>

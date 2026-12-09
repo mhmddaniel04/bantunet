@@ -143,13 +143,13 @@ class Event extends Model
         return $this->event_date->isWeekend() ? 'Weekends' : 'Weekdays';
     }
 
-    /** "9:00 AM – 1:00 PM" */
+       /** "9:00 AM – 1:00 PM" in English, "9:00 pagi – 1:00 petang" in BM */
     public function timeRange(): string
     {
-        $start = Carbon::parse($this->start_time)->format('g:i A');
+        $start = Carbon::parse($this->start_time)->translatedFormat('g:i A');
 
         return $this->end_time
-            ? $start.' – '.Carbon::parse($this->end_time)->format('g:i A')
+            ? $start.' – '.Carbon::parse($this->end_time)->translatedFormat('g:i A')
             : $start;
     }
 

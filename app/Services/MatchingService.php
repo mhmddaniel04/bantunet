@@ -67,7 +67,11 @@ class MatchingService
         return new MatchReport($results, $queryText, $vector !== null, $responseMs, $weights);
     }
 
-    /** The text that represents the volunteer for the AI (mirrors the initiative profile). */
+    /**
+     * The text that represents the volunteer for the AI (mirrors the initiative profile).
+     * Always English, whatever language the page is in, so it compares fairly with the
+     * initiative vectors (which are built from English labels).
+     */
     public function profileText(array $profile, Collection $skills, ?Category $category): string
     {
         return implode("\n", array_filter([
@@ -182,47 +186,66 @@ class MatchingService
             $percent = round($similarity * 100);
 
             [$state, $detail] = match (true) {
-                $similarity >= $thresholds['strong']  => ['match', "Closely matches what you described ({$percent}% similar)"],
-                $similarity >= $thresholds['related'] => ['partial', "Related to what you described ({$percent}% similar)"],
-                default                               => ['miss', "Only loosely related to what you described ({$percent}% similar)"],
+                $similarity >= $thresholds['strong']  => ['match', __('Closely matches what you described (:percent% similar)', ['percent' => $percent])],
+                $similarity >= $thresholds['related'] => ['partial', __('Related to what you described (:percent% similar)', ['percent' => $percent])],
+                default                               => ['miss', __('Only loosely related to what you described (:percent% similar)', ['percent' => $percent])],
             };
 
-            $add('semantic', 'Meaning (AI)', 'Fits your description', $detail, $state);
+            $add('semantic', __('Meaning (AI)'), __('Fits your description'), $detail, $state);
         }
 
         // 2. Skills
         if ($parts['skills'] !== null) {
             $needed = $event->skills->count();
-            $names = $matchedSkills->pluck('name');
+            $names = $matchedSkills->pluck('name')->map(fn (string $name) => __($name));
+            $uses = __('Uses :count of the :needed skills it needs: :skills', [
+                'count'  => $names->count(),
+                'needed' => $needed,
+                'skills' => $names->implode(', '),
+            ]);
 
             [$state, $short, $detail] = match (true) {
-                $names->isEmpty()       => ['miss', 'Skills', 'Needs different skills: '.$event->skills->pluck('name')->take(3)->implode(', ')],
-                $parts['skills'] >= 0.5 => ['match', $names->first(), "Uses {$names->count()} of the {$needed} skills it needs: ".$names->implode(', ')],
-                default                 => ['partial', $names->first(), "Uses {$names->count()} of the {$needed} skills it needs: ".$names->implode(', ')],
+                $names->isEmpty()       => ['miss', __('Skills'), __('Needs different skills: :skills', [
+                                               'skills' => $event->skills->pluck('name')->take(3)->map(fn (string $name) => __($name))->implode(', '),
+                                           ])],
+                $parts['skills'] >= 0.5 => ['match', $names->first(), $uses],
+                default                 => ['partial', $names->first(), $uses],
             };
 
-            $add('skills', 'Skills', $short, $detail, $state);
+            $add('skills', __('Skills'), $short, $detail, $state);
         }
 
         // 3. Cause
         if ($parts['category'] !== null) {
+            $cause = __($event->category->name);
+
             $parts['category'] === 1.0
-                ? $add('category', 'Cause', $event->category->name, 'In your chosen cause: '.$event->category->name, 'match')
-                : $add('category', 'Cause', $event->category->name, 'A different cause ('.$event->category->name.'), you chose '.$category?->name, 'miss');
+                ? $add('category', __('Cause'), $cause, __('In your chosen cause: :cause', ['cause' => $cause]), 'match')
+                : $add('category', __('Cause'), $cause, __('A different cause (:cause), you chose :chosen', [
+                      'cause'  => $cause,
+                      'chosen' => __($category?->name ?? ''),
+                  ]), 'miss');
         }
 
         // 4. Availability
         if ($parts['availability'] !== null) {
+            $isWeekend = $dayWord === 'weekend';
+            $short = $isWeekend ? __('Weekends') : __('Weekdays');
+
             $parts['availability'] === 1.0
-                ? $add('availability', 'Availability', ucfirst($dayWord).'s', "Held on a {$dayWord}: fits when you are free", 'match')
-                : $add('availability', 'Availability', ucfirst($dayWord).'s', "Held on a {$dayWord}, but you are free on ".strtolower($profile['availability']), 'miss');
+                ? $add('availability', __('Availability'), $short, $isWeekend
+                      ? __('Held on a weekend: fits when you are free')
+                      : __('Held on a weekday: fits when you are free'), 'match')
+                : $add('availability', __('Availability'), $short, $isWeekend
+                      ? __('Held on a weekend, but you are free on weekdays')
+                      : __('Held on a weekday, but you are free on weekends'), 'miss');
         }
 
         // 5. Location
         if ($parts['state'] !== null) {
             $parts['state'] === 1.0
-                ? $add('state', 'Location', $event->state, 'Located in '.$event->state, 'match')
-                : $add('state', 'Location', $event->state, 'In '.$event->state.', not '.$profile['state'], 'miss');
+                ? $add('state', __('Location'), $event->state, __('Located in :state', ['state' => $event->state]), 'match')
+                : $add('state', __('Location'), $event->state, __('In :state, not :chosen', ['state' => $event->state, 'chosen' => $profile['state']]), 'miss');
         }
 
         return $factors;

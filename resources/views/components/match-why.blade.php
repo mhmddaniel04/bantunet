@@ -26,16 +26,16 @@
             @endif
 
             <span class="why__toggle">
-                <x-icon name="sparkles" size="14" tone="brand" /> Why this match?
+                <x-icon name="sparkles" size="14" tone="brand" /> {{ __('Why this match?') }}
                 <x-icon name="arrow-right" size="14" class="why__caret" />
             </span>
         </summary>
 
         <div class="why__body">
-            <p class="why__lead">How your <strong>{{ $result->percent() }}%</strong> was built from your answers:</p>
+            <p class="why__lead">{!! __('How your :percent was built from your answers:', ['percent' => '<strong>'.$result->percent().'%</strong>']) !!}</p>
 
             {{-- Each coloured piece is one answer; together they make the final % --}}
-            <div class="why__stack" role="img" aria-label="Score made of: {{ collect($factors)->map(fn ($f) => $f['label'].' '.$points($f['points']).' points')->implode(', ') }}">
+            <div class="why__stack" role="img" aria-label="{{ __('Score made of:') }} {{ collect($factors)->map(fn ($f) => __(':label :points points', ['label' => $f['label'], 'points' => $points($f['points'])]))->implode(', ') }}">
                 @foreach ($factors as $factor)
                     @if ($factor['points'] > 0)
                         <span class="why__seg why__seg--{{ $factor['key'] }}" style="width: {{ $factor['points'] }}%"></span>
@@ -62,7 +62,7 @@
             </ul>
 
             @if (count($factors) < 5)
-                <p class="why__note">Questions you left as “no preference” are not counted, so the other parts weigh more.</p>
+                <p class="why__note">{{ __('Questions you left as “no preference” are not counted, so the other parts weigh more.') }}</p>
             @endif
         </div>
     </details>

@@ -61,17 +61,17 @@ class EventShareService
         return 'https://wa.me/?text='.rawurlencode($this->shareText($event));
     }
 
-    /** The message friends receive. */
+    /** The message friends receive (in the language the volunteer is using). */
     public function shareText(Event $event, bool $withLink = true): string
     {
         $lines = [
-            "Join me as a volunteer! {$event->title}",
-            $event->event_date->format('D, j M Y').', '.$event->timeRange(),
+            __('Join me as a volunteer! :title', ['title' => $event->title]),
+            $event->event_date->translatedFormat('D, j M Y').', '.$event->timeRange(),
             $this->location($event),
         ];
 
         if ($withLink) {
-            $lines[] = 'Apply on BantuNet: '.route('events.show', $event);
+            $lines[] = __('Apply on BantuNet: :url', ['url' => route('events.show', $event)]);
         }
 
         return implode("\n", $lines);
@@ -102,7 +102,7 @@ class EventShareService
             'BEGIN:VALARM',
             'TRIGGER:-P1D',
             'ACTION:DISPLAY',
-            'DESCRIPTION:'.$this->escape('Tomorrow: '.$event->title),
+            'DESCRIPTION:'.$this->escape(__('Tomorrow: :title', ['title' => $event->title])),
             'END:VALARM',
             'END:VEVENT',
             'END:VCALENDAR',
@@ -123,8 +123,8 @@ class EventShareService
         return implode("\n\n", array_filter([
             $note,
             Str::limit($event->description, 300),
-            'Organised by '.$event->organization->org_name,
-            'Details: '.route('events.show', $event),
+            __('Organised by :org', ['org' => $event->organization->org_name]),
+            __('Details: :url', ['url' => route('events.show', $event)]),
         ]));
     }
 

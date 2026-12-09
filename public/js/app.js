@@ -159,7 +159,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    /* 10. Live deadline countdown in the last 48 hours:  <span data-countdown="2026-12-10T23:59:59+08:00"> */
+    /* 10. Live deadline countdown in the last 48 hours:  <span data-countdown="2026-12-10T23:59:59+08:00">
+           Labels come from the page (English or BM):  data-countdown-days="Closes in :dd :hh"
+           data-countdown-hours="Closes in :hh :mm"  data-countdown-closed="Applications closed" */
     const countdowns = document.querySelectorAll('[data-countdown]');
 
     const updateCountdowns = () => {
@@ -168,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const msLeft = new Date(element.dataset.countdown) - Date.now();
 
             if (msLeft <= 0) {
-                label.textContent = 'Applications closed';
+                label.textContent = element.dataset.countdownClosed || 'Applications closed';
                 element.classList.remove('is-urgent');
                 return;
             }
@@ -178,9 +180,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const hours = Math.floor((minutes % 1440) / 60);
             const mins = minutes % 60;
 
-            label.textContent = days > 0
-                ? `Closes in ${days}d ${hours}h`
-                : `Closes in ${hours}h ${mins}m`;
+            const format = days > 0
+                ? (element.dataset.countdownDays || 'Closes in :dd :hh')
+                : (element.dataset.countdownHours || 'Closes in :hh :mm');
+
+            label.textContent = format
+                .replace(':d', days)
+                .replace(':h', hours)
+                .replace(':m', mins);
             element.classList.add('is-urgent');
         });
     };
@@ -190,8 +197,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setInterval(updateCountdowns, 30000);
     }
 
-
-    /* 11. Copy a link:  <button data-copy="https://..."><span data-copy-label>Copy link</span></button>
+    /* 11. Copy a link:  <button data-copy="https://..." data-copied="Link copied!"><span data-copy-label>Copy link</span></button>
            navigator.clipboard only works on HTTPS, so http://bantunet uses the older copy command. */
     const copyText = async (text) => {
         if (navigator.clipboard && window.isSecureContext) {
@@ -224,11 +230,11 @@ document.addEventListener('DOMContentLoaded', () => {
             try {
                 await copyText(button.dataset.copy);
             } catch {
-                window.prompt('Copy this link:', button.dataset.copy);
+                window.prompt(button.dataset.copyPrompt || 'Copy this link:', button.dataset.copy);
                 return;
             }
 
-            label.textContent = 'Link copied!';
+            label.textContent = button.dataset.copied || 'Link copied!';
             button.classList.add('is-copied');
 
             setTimeout(() => {
@@ -237,6 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 2000);
         });
     });
+
 
     /* 12. Phone share sheet:  <button data-share data-share-title data-share-text data-share-url hidden>
            Shown only where the browser supports it (phones, on HTTPS). */

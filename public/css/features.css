@@ -3,6 +3,7 @@
    1. Spots left bar + deadline countdown   <x-spots-meter>
    2. "Why this match?"                      <x-match-why>
    3. Save the date + tell a friend          <x-share-actions>
+      4. EN | BM language switch                <x-lang-switch>
    ========================================================================== */
 
 
@@ -391,5 +392,103 @@
 
     .share-btn:hover {
         transform: none;
+    }
+}
+
+
+
+/* 4. EN | BM LANGUAGE SWITCH ------------------------------------------------ */
+
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-50);
+}
+
+.lang-switch__options {
+    position: relative;
+    display: inline-grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 3px;
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-pill);
+    background: var(--white);
+}
+
+/* Sliding red highlight behind the active language (--active = 0 or 1) */
+.lang-switch__options::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    border-radius: var(--radius-pill);
+    background: var(--brand);
+    transform: translateX(calc(var(--active, 0) * 100%));
+    transition: transform 0.3s var(--ease-out);
+}
+
+.lang-switch__option {
+    position: relative;
+    z-index: 1;
+    min-width: 34px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    color: var(--ink-70);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.lang-switch__option:hover {
+    color: var(--brand);
+}
+
+.lang-switch__option.is-active,
+.lang-switch__option.is-active:hover {
+    color: var(--white);
+}
+
+.lang-switch__option:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+
+/* On the dark footer */
+.lang-switch--dark {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lang-switch--dark .lang-switch__options {
+    border-color: rgba(255, 255, 255, 0.2);
+    background: transparent;
+}
+
+.lang-switch--dark .lang-switch__option {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+/* Phone menu row: "Language  [EN | BM]" */
+.mobile-nav__lang {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--ink-10);
+    color: var(--ink-70);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lang-switch__options::before {
+        transition: none;
     }
 }
