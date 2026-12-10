@@ -1,0 +1,212 @@
+/* ==========================================================================
+   NPO dashboard charts (Chart.js). Loaded by <x-chartjs /> only.
+   The two series colours live here; charts.js reads them, so the legend
+   swatches and the bars can never drift apart.
+   ========================================================================== */
+
+.dash-charts {
+    --series-smart: #C41E2E;   /* Smart Match: BantuNet red */
+    --series-browse: #257DE0;  /* Browse: blue (checked for colour-blind separation) */
+    --series-single: #C41E2E;  /* one-series charts */
+
+    display: grid;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+@media (min-width: 1100px) {
+    .dash-charts {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        align-items: start;
+    }
+}
+
+.chart-card {
+    min-width: 0;
+}
+
+.chart-card__head {
+    display: grid;
+    gap: 12px;
+}
+
+.chart-card__sub {
+    margin: 4px 0 0;
+    color: var(--ink-50);
+    font-size: 13px;
+}
+
+/* Headline number under the title: "94  applications · 61% via Smart Match" */
+.chart-card__figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    margin: 0;
+}
+
+.chart-card__number {
+    color: var(--ink);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.chart-card__caption {
+    color: var(--ink-50);
+    font-size: 13px;
+}
+
+.chart-card__empty {
+    margin: 20px 0 4px;
+    padding: 20px;
+    border: 1px dashed var(--ink-10);
+    border-radius: var(--radius);
+    background: var(--cream);
+    color: var(--ink-70);
+    font-size: 14px;
+}
+
+.chart-card__note {
+    margin: 8px 0 0;
+    color: var(--ink-50);
+    font-size: 12px;
+}
+
+/* Legend: swatch carries the colour, text stays ink */
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--ink-70);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.chart-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-legend__swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.chart-legend__swatch--smart  { background: var(--series-smart); }
+.chart-legend__swatch--browse { background: var(--series-browse); }
+
+/* Chart.js needs a sized, position:relative parent to stay responsive */
+.chart-box {
+    position: relative;
+    height: 260px;
+    margin-top: 12px;
+}
+
+.chart-box canvas {
+    display: block;
+}
+
+/* No JavaScript, or Chart.js could not load: hide the empty canvas area */
+html:not(.js) .chart-box,
+html:not(.js) .chart-legend,
+.chart-card.is-chart-failed .chart-box,
+.chart-card.is-chart-failed .chart-legend {
+    display: none;
+}
+
+/* "View as table" (accessibility + fallback) */
+.chart-table {
+    margin-top: 14px;
+    border-top: 1px solid var(--ink-10);
+    padding-top: 10px;
+}
+
+.chart-table > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0;
+    color: var(--ink-70);
+    font-size: 13px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+}
+
+.chart-table > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Small chevron that turns when the table is open */
+.chart-table > summary::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(-45deg);
+    transition: transform 0.15s;
+}
+
+.chart-table[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.chart-table > summary:hover {
+    color: var(--ink);
+}
+
+.chart-table > summary:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.chart-table .table-wrap {
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+.chart-table table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.chart-table th,
+.chart-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--ink-10);
+    text-align: left;
+    font-weight: 400;
+}
+
+.chart-table thead th {
+    color: var(--ink-50);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.chart-table tbody th {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.chart-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.chart-table__sub {
+    display: block;
+    color: var(--ink-50);
+    font-size: 12px;
+}

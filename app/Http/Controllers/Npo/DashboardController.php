@@ -18,6 +18,8 @@ class DashboardController extends Controller
             'organization' => $organization,
             'stats'        => $stats,
             'checklist'    => $dashboard->checklist($stats),
+            'monthly'      => $dashboard->monthlyApplications($organization),
+            'attendance'   => $dashboard->attendance($organization),
         ]);
     }
 }

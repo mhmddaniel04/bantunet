@@ -17,6 +17,13 @@
                      :alert="$stats['pending'] > 0" />
     </div>
 
+    <x-chartjs />
+
+    <div class="dash-charts">
+        @include('npo.dashboard._monthly-chart')
+        @include('npo.dashboard._attendance-chart')
+    </div>
+
     <section class="card section">
         <h2 class="card__title">Getting started</h2>
 
