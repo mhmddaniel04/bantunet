@@ -4,7 +4,10 @@
 --}}
 @php
     $hhmm = fn ($time) => $time ? substr($time, 0, 5) : null;   // "09:00:00" -> "09:00"
+    $pinError = $errors->first('latitude') ?: $errors->first('longitude');
 @endphp
+
+<x-leaflet />
 
 <div class="card form-card">
 
@@ -63,6 +66,39 @@
                               placeholder="e.g. Taman Rimba Kiara, TTDI" />
                 <x-form.select name="state" label="State" :options="$states"
                                :value="$event->state" placeholder="Select state" required />
+            </div>
+
+            {{-- Map pin (public/js/map.js). Optional: without a pin, the town or state is used. --}}
+            <div class="field">
+                <span class="field__label">Pin on the map (optional)</span>
+
+                <div class="pick-map" data-pick-map
+                     data-lat-input="latitude" data-lng-input="longitude"
+                     data-state-input="state" data-location-input="location"
+                     data-states="{{ json_encode(\App\Support\MalaysiaPlaces::stateViews()) }}"
+                     data-failed="The map could not load. You can still save — the pin will be placed on the town or state."
+                     data-msg-placed="Pin placed. Drag it to fine-tune."
+                     data-msg-cleared="Pin removed. We will place it on the town or state when you save."
+                     data-msg-need-venue="Type the venue / address first."
+                     data-msg-searching="Searching OpenStreetMap…"
+                     data-msg-found="Found it. Drag the pin if it is not exactly right."
+                     data-msg-not-found="Address not found. Click on the map to place the pin yourself.">
+                    <div class="pick-map__tools">
+                        <button type="button" class="btn btn--secondary btn--sm" data-pick-find><x-icon name="search" size="16" /> Find venue on map</button>
+                        <button type="button" class="btn btn--ghost btn--sm" data-pick-clear><x-icon name="x" size="16" /> Remove pin</button>
+                        <p class="pick-map__status" data-pick-status aria-live="polite">Click the map or drag the pin to the exact spot.</p>
+                    </div>
+                    <div class="pick-map__canvas" data-map-canvas role="application" aria-label="Map: click to place the initiative pin"></div>
+                </div>
+
+                <input type="hidden" id="latitude" name="latitude" value="{{ old('latitude', $event->latitude) }}">
+                <input type="hidden" id="longitude" name="longitude" value="{{ old('longitude', $event->longitude) }}">
+
+                @if ($pinError)
+                    <p class="field__error">{{ $pinError }}</p>
+                @else
+                    <p class="field__hint">Volunteers see this pin on the map. If you skip it, BantuNet places it on the town in your address (or the state capital).</p>
+                @endif
             </div>
 
             <div class="form-row form-row--2">

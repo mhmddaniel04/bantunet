@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
+use App\Support\MalaysiaPlaces;
 
 /**
  * A volunteer initiative published by an organisation.
@@ -21,6 +22,36 @@ class Event extends Model
     public const STATUS_CANCELLED = 'cancelled';
 
     protected $primaryKey = 'event_id';
+        /**
+     * Fill the map pin automatically when the NPO did not place one:
+     *  - no pin yet (seeders, or the form was sent without JavaScript), or
+     *  - the venue changed and the old pin was only a guess (a pin placed by hand is kept).
+     */
+    protected static function booted(): void
+    {
+        static::saving(function (Event $event) {
+            $missing = $event->latitude === null || $event->longitude === null;
+
+            $venueMoved = $event->exists
+                && $event->isDirty(['location', 'state'])
+                && ! $event->isDirty(['latitude', 'longitude'])
+                && $event->pinWasGuessed();
+
+            if ($missing || $venueMoved) {
+                [$event->latitude, $event->longitude] = MalaysiaPlaces::guess($event->location, $event->state) ?? [null, null];
+            }
+        });
+    }
+
+    /** True when the saved pin is exactly where MalaysiaPlaces would have put it. */
+    private function pinWasGuessed(): bool
+    {
+        $guess = MalaysiaPlaces::guess($this->getOriginal('location'), $this->getOriginal('state'));
+
+        return $guess !== null
+            && round((float) $this->getOriginal('latitude'), 4) === round($guess[0], 4)
+            && round((float) $this->getOriginal('longitude'), 4) === round($guess[1], 4);
+    }
 
     protected $fillable = [
         'org_id',
@@ -38,6 +69,8 @@ class Event extends Model
         'image_path',
         'is_featured',
         'status',
+        'latitude',
+        'longitude',
     ];
 
     // The 768-number AI vector is never sent to pages or JSON.
@@ -51,6 +84,8 @@ class Event extends Model
             'capacity' => 'integer',
             'is_featured' => 'boolean',
             'embedded_at' => 'datetime',
+            'latitude' => 'float',
+            'longitude' => 'float',
         ];
     }
 
@@ -158,5 +193,10 @@ class Event extends Model
         return $this->image_path
             ? Storage::disk('public')->url($this->image_path)
             : null;
+    }
+
+        public function hasCoordinates(): bool
+    {
+        return $this->latitude !== null && $this->longitude !== null;
     }
 }

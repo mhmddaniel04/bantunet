@@ -42,6 +42,8 @@ class EventRequest extends FormRequest
             'end_time'             => ['nullable', 'date_format:H:i', 'after:start_time'],
             'location'             => ['required', 'string', 'max:255'],
             'state'                => ['required', Rule::in(config('bantunet.states'))],
+            'latitude'             => ['nullable', 'numeric', 'between:0.5,7.6', 'required_with:longitude'],
+            'longitude'            => ['nullable', 'numeric', 'between:99.5,119.5', 'required_with:latitude'],
             'application_deadline' => ['nullable', 'date', 'before_or_equal:event_date'],
             'capacity'             => ['nullable', 'integer', 'min:1', 'max:10000'],
 
@@ -64,6 +66,8 @@ class EventRequest extends FormRequest
             'skills.max'                           => 'Choose up to 6 skills.',
             'description.min'                      => 'Please write at least 30 characters so volunteers (and the AI) understand the activity.',
             'image.max'                            => 'The photo must be 2 MB or smaller.',
+            'latitude.between'                     => 'The map pin must be inside Malaysia.',
+            'longitude.between'                    => 'The map pin must be inside Malaysia.',
         ];
     }
 

@@ -361,5 +361,16 @@
     "Pagination Navigation": "Navigasi halaman",
     "Go to page :page": "Pergi ke halaman :page",
     "« Previous": "« Sebelumnya",
-    "Next »": "Seterusnya »"
+    "Next »": "Seterusnya »",
+    "Show results as": "Paparkan keputusan sebagai",
+    "List": "Senarai",
+    "Map": "Peta",
+    "Map of initiatives": "Peta inisiatif",
+    "Near me": "Berhampiran saya",
+    "Could not get your location": "Lokasi anda tidak dapat diperoleh",
+    "The map could not load. Check your internet connection, or switch to the list.": "Peta tidak dapat dimuatkan. Semak sambungan internet anda, atau tukar ke senarai.",
+    "Tap a pin to see the initiative. Numbered circles group initiatives that are close together.": "Tekan pin untuk melihat inisiatif. Bulatan bernombor menghimpunkan inisiatif yang berdekatan.",
+    "Showing :shown of :total on the map — add a filter to narrow it down.": "Memaparkan :shown daripada :total di peta — tambah penapis untuk mengecilkan carian.",
+    "The map could not load.": "Peta tidak dapat dimuatkan.",
+    "Map of :place": "Peta :place"
 }

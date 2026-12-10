@@ -20,6 +20,10 @@
     $mapUrl = 'https://www.google.com/maps/search/?api=1&query='.urlencode($event->location.', '.$event->state);
 @endphp
 
+    @if ($event->hasCoordinates())
+        <x-leaflet />
+    @endif
+
     <section class="section-block section-block--tight">
         <div class="container">
             <nav class="breadcrumb" aria-label="{{ __('Breadcrumb') }}">
@@ -109,6 +113,14 @@
                                 <dd>
                                     {{ $event->location }}, {{ $event->state }}<br>
                                     <a href="{{ $mapUrl }}" class="link" target="_blank" rel="noopener">{{ __('Open in Google Maps') }} <x-icon name="arrow-up-right" class="icon--nudge" /></a>
+
+                                    @if ($event->hasCoordinates())
+                                        <div class="mini-map" data-location-map
+                                             data-lat="{{ $event->latitude }}" data-lng="{{ $event->longitude }}"
+                                             data-title="{{ $event->location }}"
+                                             data-failed="{{ __('The map could not load.') }}"
+                                             role="img" aria-label="{{ __('Map of :place', ['place' => $event->location.', '.$event->state]) }}"></div>
+                                    @endif
                                 </dd>
                             </div>
                             <div>

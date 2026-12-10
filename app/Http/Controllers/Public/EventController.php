@@ -15,11 +15,14 @@ class EventController extends Controller
     public function index(EventFilterRequest $request, EventCatalogService $catalog): View
     {
         $filters = $request->filters();
+        $mode = $request->viewMode();
 
         return view('public.events.index', [
             'events'  => $catalog->search($filters),
             'filters' => $filters,
             'options' => $catalog->filterOptions(),
+            'mode'    => $mode,
+            'pins'    => $mode === 'map' ? $catalog->mapPins($filters) : [],
         ]);
     }
 

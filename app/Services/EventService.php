@@ -21,6 +21,7 @@ class EventService
         'category_id', 'title', 'description', 'requirements',
         'location', 'state', 'event_date', 'start_time', 'end_time',
         'application_deadline', 'capacity', 'is_featured', 'status',
+        'latitude', 'longitude',
     ];
 
     private const IMAGE_FOLDER = 'events';

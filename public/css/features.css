@@ -492,3 +492,48 @@
         transition: none;
     }
 }
+
+/* ==========================================================================
+   List | Map switch on the Browse page.
+   Lives here (not map.css) because list mode does not load map.css.
+   ========================================================================== */
+.results-bar__end {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 16px;
+}
+
+.view-switch {
+    display: inline-flex;
+    gap: 2px;
+    padding: 4px;
+    background: var(--white);
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-pill);
+}
+
+.view-switch a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    color: var(--ink-70);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.view-switch a:hover { color: var(--ink); }
+
+.view-switch a[aria-current="page"] {
+    background: var(--ink);
+    color: var(--white);
+}
+
+.view-switch a:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}

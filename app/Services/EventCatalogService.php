@@ -17,12 +17,58 @@ use Illuminate\Support\Facades\DB;
  */
 class EventCatalogService
 {
+    /** Most pins drawn on the browse map at once (keeps the page light). */
+    public const MAP_LIMIT = 300;
+
     /**
      * Browse page: open initiatives filtered by the volunteer's choices.
      *
      * @param  array{q?: string, category?: string, state?: string, skill?: string, when?: string, sort?: string}  $filters
      */
     public function search(array $filters): LengthAwarePaginator
+    {
+        return $this->filtered($filters)
+            ->paginate(config('bantunet.per_page'))
+            ->withQueryString();
+    }
+
+    /**
+     * Browse page, map view: the same filtered initiatives as small arrays for Leaflet.
+     * Labels are already translated, so map.js only has to draw them.
+     */
+    public function mapPins(array $filters): array
+    {
+        return $this->filtered($filters)
+            ->whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->limit(self::MAP_LIMIT)
+            ->get()
+            ->map(function (Event $event) {
+                $left = $event->slotsLeft();
+
+                return [
+                    'id'       => $event->event_id,
+                    'lat'      => $event->latitude,
+                    'lng'      => $event->longitude,
+                    'title'    => $event->title,
+                    'org'      => $event->organization->org_name,
+                    'category' => __($event->category->name),
+                    'date'     => $event->event_date->translatedFormat('D, j M Y'),
+                    'place'    => $event->location,
+                    'spots'    => match (true) {
+                        $left === null => null,
+                        $left === 0    => __('Fully booked'),
+                        default        => __(':left of :capacity spots left', ['left' => $left, 'capacity' => $event->capacity]),
+                    },
+                    'image'    => $event->imageUrl(),
+                    'url'      => route('events.show', $event),
+                ];
+            })
+            ->all();
+    }
+
+    /** Open initiatives with the browse filters and sort order applied. */
+    private function filtered(array $filters): Builder
     {
         $query = $this->baseQuery()->openForApplications();
 
@@ -55,7 +101,7 @@ class EventCatalogService
             $query->orderBy('event_date')->orderBy('start_time');
         }
 
-        return $query->paginate(config('bantunet.per_page'))->withQueryString();
+        return $query;
     }
 
     /** Home page: featured first, then the soonest. */
