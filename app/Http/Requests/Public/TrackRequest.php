@@ -36,4 +36,12 @@ class TrackRequest extends FormRequest
             'volunteer_email' => ['required', 'string', 'email'],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'tracking_code'   => __('tracking code'),
+            'volunteer_email' => __('email'),
+        ];
+    }
 }

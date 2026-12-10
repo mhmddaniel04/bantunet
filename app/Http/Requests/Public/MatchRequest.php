@@ -33,9 +33,20 @@ class MatchRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'about.required' => 'Tell us a little about yourself — this is what the AI reads.',
-            'about.min'      => 'Please write at least a sentence (15+ characters) so the AI can understand you.',
-            'skills.max'     => 'Choose up to 6 skills.',
+            'about.required' => __('Tell us a little about yourself — this is what the AI reads.'),
+            'about.min'      => __('Please write at least a sentence (15+ characters) so the AI can understand you.'),
+            'skills.max'     => __('Choose up to 6 skills.'),
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'about'        => __('about you'),
+            'skills'       => __('skills'),
+            'category'     => __('cause'),
+            'availability' => __('availability'),
+            'state'        => __('state'),
         ];
     }
 

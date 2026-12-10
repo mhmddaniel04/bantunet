@@ -52,7 +52,7 @@ class ApplicationService
 
             if (! $event->isOpen()) {
                 throw ValidationException::withMessages([
-                    'event' => 'Sorry, this initiative is no longer accepting applications.',
+                    'event' => __('Sorry, this initiative is no longer accepting applications.'),
                 ]);
             }
 
@@ -97,7 +97,7 @@ class ApplicationService
     {
         if (! $this->canWithdraw($submission)) {
             throw ValidationException::withMessages([
-                'withdraw' => 'This application can no longer be withdrawn.',
+                'withdraw' => __('This application can no longer be withdrawn.'),
             ]);
         }
 

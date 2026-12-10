@@ -22,7 +22,7 @@ class ApplicationController extends Controller
         if (! $event->isOpen()) {
             return redirect()
                 ->route('events.show', $event)
-                ->with('error', 'Sorry, this initiative is no longer accepting applications.');
+                ->with('error', __('Sorry, this initiative is no longer accepting applications.'));
         }
 
         // Smart Match (Phase 7) links here with ?via=smart_match&score=87.5

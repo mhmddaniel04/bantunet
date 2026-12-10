@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Application '.$submission->tracking_code)
+@section('title', __('Application :code', ['code' => $submission->tracking_code]))
 
 @section('content')
 @php
@@ -12,24 +12,24 @@
     $isPending = $status === Submission::STATUS_PENDING;
 
     [$decisionTitle, $decisionText] = match ($status) {
-        Submission::STATUS_APPROVED  => ['Approved — see you there!', 'The organisation will contact you with any final details.'],
-        Submission::STATUS_REJECTED  => ['Not selected this time', 'Thank you for applying. Other initiatives may suit you.'],
-        Submission::STATUS_WITHDRAWN => ['Withdrawn', 'You withdrew this application.'],
-        default                      => ['Decision', 'You will receive an email when a decision is made.'],
+        Submission::STATUS_APPROVED  => [__('Approved — see you there!'), __('The organisation will contact you with any final details.')],
+        Submission::STATUS_REJECTED  => [__('Not selected this time'), __('Thank you for applying. Other initiatives may suit you.')],
+        Submission::STATUS_WITHDRAWN => [__('Withdrawn'), __('You withdrew this application.')],
+        default                      => [__('Decision'), __('You will receive an email when a decision is made.')],
     };
 
     $steps = [
         [
-            'title' => 'Application submitted',
-            'text'  => $submission->created_at->format('j M Y, g:i A'),
+            'title' => __('Application submitted'),
+            'text'  => $submission->created_at->translatedFormat('j M Y, g:i A'),
             'state' => 'done',
             'icon'  => 'check',
         ],
         [
-            'title' => 'Review by '.$organization->org_name,
+            'title' => __('Review by :org', ['org' => $organization->org_name]),
             'text'  => $submission->reviewed_at
-                ? 'Reviewed on '.$submission->reviewed_at->format('j M Y')
-                : ($isPending ? 'The organisation is reviewing applications.' : 'Not reviewed.'),
+                ? __('Reviewed on :date', ['date' => $submission->reviewed_at->translatedFormat('j M Y')])
+                : ($isPending ? __('The organisation is reviewing applications.') : __('Not reviewed.')),
             'state' => $isPending ? 'current' : 'done',
             'icon'  => $isPending ? null : 'check',
         ],
@@ -54,25 +54,27 @@
                 <div class="success-banner">
                     <span class="success-banner__icon"><x-icon name="check" size="22" class="icon--draw" /></span>
                     <div>
-                        <h2 class="success-banner__title">Application sent!</h2>
+                        <h2 class="success-banner__title">{{ __('Application sent!') }}</h2>
                         <p>
-                            Your tracking code is <span class="tracking-code">{{ $submission->tracking_code }}</span>.
-                            We have emailed it to <strong>{{ $submission->volunteer_email }}</strong> — keep it to check your status later.
+                            {!! __('Your tracking code is :code. We have emailed it to :email — keep it to check your status later.', [
+                                'code'  => '<span class="tracking-code">'.e($submission->tracking_code).'</span>',
+                                'email' => '<strong>'.e($submission->volunteer_email).'</strong>',
+                            ]) !!}
                         </p>
                     </div>
                 </div>
             @endif
 
-            <x-page-header :eyebrow="'Tracking code '.$submission->tracking_code"
-                           :title="'Hi, '.Str::before($submission->volunteer_name, ' ')">
-                <span class="{{ $submission->statusBadgeClass() }}">{{ $status }}</span>
+            <x-page-header :eyebrow="__('Tracking code :code', ['code' => $submission->tracking_code])"
+                           :title="__('Hi, :name', ['name' => Str::before($submission->volunteer_name, ' ')])">
+                <span class="{{ $submission->statusBadgeClass() }}">{{ __($status) }}</span>
             </x-page-header>
 
             <div class="track-grid">
 
                 {{-- Progress --}}
                 <section class="card">
-                    <h2 class="card__title">Progress</h2>
+                    <h2 class="card__title">{{ __('Progress') }}</h2>
 
                     <ol class="timeline">
                         @foreach ($steps as $step)
@@ -88,32 +90,32 @@
 
                     @if ($submission->reviewer_note && ! $isPending)
                         <div class="track-section">
-                            <h3>Note from {{ $organization->org_name }}</h3>
+                            <h3>{{ __('Note from :org', ['org' => $organization->org_name]) }}</h3>
                             <div class="note-box">{{ $submission->reviewer_note }}</div>
                         </div>
                     @endif
 
                     @if ($status === Submission::STATUS_APPROVED)
                         <div class="track-section alert alert--success">
-                            <strong>What’s next?</strong> Arrive 15 minutes early on
-                            {{ $event->event_date->format('j F') }}.
+                            <strong>{{ __('What’s next?') }}</strong>
+                            {{ __('Arrive 15 minutes early on :date.', ['date' => $event->event_date->translatedFormat('j F')]) }}
                             @if ($event->requirements)
-                                Remember: {{ $event->requirements }}
+                                {{ __('Remember: :requirements', ['requirements' => $event->requirements]) }}
                             @endif
                         </div>
 
-                        {{-- NEW: Put it in their calendar, with the tracking code in the description --}}
+                        {{-- Put it in their calendar, with the tracking code in the description --}}
                         <x-share-actions :event="$event" :share="false"
-                                         :note="'Your BantuNet tracking code: '.$submission->tracking_code"
+                                         :note="__('Your BantuNet tracking code: :code', ['code' => $submission->tracking_code])"
                                          class="track-section" />
                     @endif
 
                     @if ($canWithdraw)
                         <form method="POST" action="{{ route('track.withdraw', $submission) }}" class="withdraw-form"
-                              data-confirm="Withdraw your application? The organisation will no longer expect you.">
+                              data-confirm="{{ __('Withdraw your application? The organisation will no longer expect you.') }}">
                             @csrf
-                            <p class="text-muted" style="margin-bottom: 12px;">Can’t make it anymore? Let the organisation know by withdrawing.</p>
-                            <button type="submit" class="btn btn--danger btn--sm">Withdraw application</button>
+                            <p class="text-muted" style="margin-bottom: 12px;">{{ __('Can’t make it anymore? Let the organisation know by withdrawing.') }}</p>
+                            <button type="submit" class="btn btn--danger btn--sm">{{ __('Withdraw application') }}</button>
                             @error('withdraw') <p class="field__error">{{ $message }}</p> @enderror
                         </form>
                     @endif
@@ -121,30 +123,30 @@
 
                 {{-- Initiative summary --}}
                 <aside class="card summary-card">
-                    <span class="chip">{{ $event->category->name }}</span>
+                    <span class="chip">{{ __($event->category->name) }}</span>
                     <h2 class="summary-card__title">{{ $event->title }}</h2>
-                    <p class="text-muted">by {{ $organization->org_name }}</p>
+                    <p class="text-muted">{{ __('by :org', ['org' => $organization->org_name]) }}</p>
 
                     <dl class="detail-list">
                         <div>
-                            <dt>Date</dt>
-                            <dd>{{ $event->event_date->format('l, j F Y') }}</dd>
+                            <dt>{{ __('Date') }}</dt>
+                            <dd>{{ $event->event_date->translatedFormat('l, j F Y') }}</dd>
                         </div>
                         <div>
-                            <dt>Time</dt>
+                            <dt>{{ __('Time') }}</dt>
                             <dd>{{ $event->timeRange() }}</dd>
                         </div>
                         <div>
-                            <dt>Location</dt>
+                            <dt>{{ __('Location') }}</dt>
                             <dd>{{ $event->location }}, {{ $event->state }}</dd>
                         </div>
                         <div>
-                            <dt>Organisation contact</dt>
+                            <dt>{{ __('Organisation contact') }}</dt>
                             <dd><a href="mailto:{{ $organization->org_email }}" class="link">{{ $organization->org_email }}</a></dd>
                         </div>
                     </dl>
 
-                    <a href="{{ route('events.show', $event) }}" class="btn btn--secondary btn--block" style="margin-top: 24px;">View initiative</a>
+                    <a href="{{ route('events.show', $event) }}" class="btn btn--secondary btn--block" style="margin-top: 24px;">{{ __('View initiative') }}</a>
                 </aside>
             </div>
         </div>

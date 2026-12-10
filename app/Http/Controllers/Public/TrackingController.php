@@ -40,7 +40,7 @@ class TrackingController extends Controller
         if (! $submission) {
             return back()
                 ->withInput()
-                ->withErrors(['tracking_code' => 'We could not find an application with that tracking code and email.']);
+                ->withErrors(['tracking_code' => __('We could not find an application with that tracking code and email.')]);
         }
 
         $request->session()->push(self::SESSION_KEY, $submission->submission_id);
@@ -72,7 +72,7 @@ class TrackingController extends Controller
 
         return redirect()
             ->route('track.show', $submission)
-            ->with('success', 'Your application has been withdrawn.');
+            ->with('success', __('Your application has been withdrawn.'));
     }
 
     /* ------------------------------------------------------------------ */
@@ -86,6 +86,6 @@ class TrackingController extends Controller
     {
         return redirect()
             ->route('track.index', ['code' => $submission->tracking_code])
-            ->with('error', 'Please confirm your email to view this application.');
+            ->with('error', __('Please confirm your email to view this application.'));
     }
 }

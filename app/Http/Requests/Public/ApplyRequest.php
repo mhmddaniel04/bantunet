@@ -58,26 +58,31 @@ class ApplyRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'volunteer_email.unique'    => 'You have already applied to this initiative with this email. Use "Track application" to check your status.',
-            'volunteer_phone.regex'     => 'Invalid phone number, e.g. 012-345 6789',
-            'emergency_phone.regex'     => 'Invalid phone number, e.g. 012-345 6789',
-            'emergency_phone.different' => 'The emergency contact must have a different number from yours.',
-            'age.between'               => 'Volunteers must be at least 13 years old.',
-            'resume.mimes'              => 'Upload your résumé as a PDF or Word document.',
-            'resume.max'                => 'The résumé must be 2 MB or smaller.',
-            'consent.accepted'          => 'Please agree so the organisation can use your details to process your application.',
+            'volunteer_email.unique'    => __('You have already applied to this initiative with this email. Use "Track application" to check your status.'),
+            'volunteer_phone.regex'     => __('Invalid phone number, e.g. 012-345 6789'),
+            'emergency_phone.regex'     => __('Invalid phone number, e.g. 012-345 6789'),
+            'emergency_phone.different' => __('The emergency contact must have a different number from yours.'),
+            'age.between'               => __('Volunteers must be at least 13 years old.'),
+            'resume.mimes'              => __('Upload your résumé as a PDF or Word document.'),
+            'resume.max'                => __('The résumé must be 2 MB or smaller.'),
+            'consent.accepted'          => __('Please agree so the organisation can use your details to process your application.'),
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'volunteer_name'  => 'full name',
-            'volunteer_email' => 'email',
-            'volunteer_phone' => 'phone number',
-            'tshirt_size'     => 'T-shirt size',
-            'emergency_name'  => 'emergency contact name',
-            'emergency_phone' => 'emergency contact phone',
+            'volunteer_name'  => __('full name'),
+            'volunteer_email' => __('email'),
+            'volunteer_phone' => __('phone number'),
+            'age'             => __('age'),
+            'gender'          => __('gender'),
+            'availability'    => __('availability'),
+            'tshirt_size'     => __('T-shirt size'),
+            'emergency_name'  => __('emergency contact name'),
+            'emergency_phone' => __('emergency contact phone'),
+            'skills_summary'  => __('skills or experience'),
+            'resume'          => __('résumé'),
         ];
     }
 }

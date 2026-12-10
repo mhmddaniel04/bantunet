@@ -1,6 +1,7 @@
 {{--
     Dropdown with label and error.
     :options can be a list ['A', 'B'] or value => label ['W' => 'Weekdays only'].
+    Option labels go through __(), so causes, skills and config labels show in BM when lang/ms.json has them.
     Usage: <x-form.select name="state" label="State" :options="$states" placeholder="Select state" />
 --}}
 @props([
@@ -33,7 +34,7 @@
 
         @foreach ($options as $key => $text)
             @php $optionValue = (string) ($isList ? $text : $key); @endphp
-            <option value="{{ $optionValue }}" @selected($selected === $optionValue)>{{ $text }}</option>
+            <option value="{{ $optionValue }}" @selected($selected === $optionValue)>{{ __($text) }}</option>
         @endforeach
     </select>
 

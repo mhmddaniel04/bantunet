@@ -23,7 +23,7 @@
             <label class="check">
                 <input type="checkbox" name="{{ $name }}[]" value="{{ $value }}"
                        @checked(in_array((string) $value, $chosen, true))>
-                <span>{{ $text }}</span>
+                <span>{{ __($text) }}</span>
             </label>
         @endforeach
     </div>

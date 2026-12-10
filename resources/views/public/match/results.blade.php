@@ -1,22 +1,22 @@
 @extends('layouts.public')
 
-@section('title', 'Your matches')
+@section('title', __('Your matches'))
 
 @section('content')
 @php
     $pct = fn (?float $value) => $value === null ? '—' : round($value * 100).'%';
     $labels = [
-        'semantic'     => 'Meaning (AI)',
-        'skills'       => 'Skills',
-        'category'     => 'Cause',
-        'availability' => 'Availability',
-        'state'        => 'Location',
+        'semantic'     => __('Meaning (AI)'),
+        'skills'       => __('Skills'),
+        'category'     => __('Cause'),
+        'availability' => __('Availability'),
+        'state'        => __('Location'),
     ];
 
     $answerChips = array_filter([
-        ...collect($answers['skills'] ?? [])->map(fn ($id) => $skills[$id] ?? null)->all(),
-        isset($answers['category']) ? $categories[$answers['category']] ?? null : null,
-        $availability[$answers['availability']] ?? null,
+        ...collect($answers['skills'] ?? [])->map(fn ($id) => isset($skills[$id]) ? __($skills[$id]) : null)->all(),
+        isset($answers['category'], $categories[$answers['category']]) ? __($categories[$answers['category']]) : null,
+        isset($availability[$answers['availability']]) ? __($availability[$answers['availability']]) : null,
         $answers['state'] ?? null,
     ]);
 @endphp
@@ -25,17 +25,17 @@
         <div class="container">
             <div class="results-head">
                 <span class="ai-badge">
-                    <x-icon name="sparkles" size="14" class="icon--twinkle" /> {{ $report->usedAi ? 'Gemini embeddings + pgvector' : 'Rule-based matching' }}
+                    <x-icon name="sparkles" size="14" class="icon--twinkle" /> {{ $report->usedAi ? 'Gemini embeddings + pgvector' : __('Rule-based matching') }}
                     · {{ number_format($report->responseMs) }} ms
                 </span>
-                <a href="{{ route('match.index', request()->query()) }}" class="btn btn--secondary btn--sm"><x-icon name="pencil" /> Edit my answers</a>
+                <a href="{{ route('match.index', request()->query()) }}" class="btn btn--secondary btn--sm"><x-icon name="pencil" /> {{ __('Edit my answers') }}</a>
             </div>
 
             <h1 class="page-title" style="margin-top: 16px;">
                 @if ($report->isEmpty())
-                    No matches yet
+                    {{ __('No matches yet') }}
                 @else
-                    Your top {{ count($report->results) }} {{ Str::plural('match', count($report->results)) }}
+                    {{ trans_choice('Your top :count match|Your top :count matches', count($report->results)) }}
                 @endif
             </h1>
             <p class="lead">“{{ Str::limit($answers['about'], 160) }}”</p>
@@ -55,14 +55,14 @@
 
             @unless ($report->usedAi)
                 <p class="alert alert--warning">
-                    Smart AI is temporarily unavailable, so these results use your skills, cause, availability and location only.
+                    {{ __('Smart AI is temporarily unavailable, so these results use your skills, cause, availability and location only.') }}
                 </p>
             @endunless
 
             @if ($report->isEmpty())
-                <x-empty-state title="No open initiatives to match yet"
-                               :action="route('events.index')" action-label="Browse all initiatives">
-                    Check back soon: new initiatives are published regularly.
+                <x-empty-state :title="__('No open initiatives to match yet')"
+                               :action="route('events.index')" :action-label="__('Browse all initiatives')">
+                    {{ __('Check back soon: new initiatives are published regularly.') }}
                 </x-empty-state>
             @else
                 <div class="match-results">
@@ -73,33 +73,33 @@
 
                 {{-- Transparency panel (also handy for your viva demo) --}}
                 <details class="card how-panel">
-                    <summary>How were these matches calculated?</summary>
+                    <summary>{{ __('How were these matches calculated?') }}</summary>
 
-                    <h3>1. Your answers, as sent to Google Gemini</h3>
+                    <h3>1. {{ __('Your answers, as sent to Google Gemini') }}</h3>
                     <pre>{{ $report->queryText }}</pre>
 
-                    <h3>2. Weights</h3>
+                    <h3>2. {{ __('Weights') }}</h3>
                     <div class="chips" style="margin-top: 10px;">
                         @foreach ($report->weights as $part => $weight)
                             <span class="chip">{{ $labels[$part] }}: {{ round($weight * 100) }}%</span>
                         @endforeach
                     </div>
                     <p class="field__hint">
-                        Final score = weighted average of the parts you answered (“—” = no preference, so it is left out).
-                        “Meaning” is the cosine similarity between your answer and the initiative, calculated in PostgreSQL with pgvector.
+                        {{ __('Final score = weighted average of the parts you answered (“—” = no preference, so it is left out).') }}
+                        {{ __('“Meaning” is the cosine similarity between your answer and the initiative, calculated in PostgreSQL with pgvector.') }}
                     </p>
 
-                    <h3>3. Score breakdown</h3>
+                    <h3>3. {{ __('Score breakdown') }}</h3>
                     <div class="table-scroll">
                         <table class="score-table">
                             <thead>
                                 <tr>
                                     <th>#</th>
-                                    <th>Initiative</th>
+                                    <th>{{ __('Initiative') }}</th>
                                     @foreach ($labels as $label)
                                         <th class="num">{{ $label }}</th>
                                     @endforeach
-                                    <th class="num">Final</th>
+                                    <th class="num">{{ __('Final') }}</th>
                                 </tr>
                             </thead>
                             <tbody>

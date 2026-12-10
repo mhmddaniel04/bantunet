@@ -18,7 +18,7 @@
             <label class="radio-card">
                 <input type="radio" name="{{ $name }}" value="{{ $optionValue }}"
                        @checked($current === (string) $optionValue) required>
-                <span>{{ $text }}</span>
+                <span>{{ __($text) }}</span>
             </label>
         @endforeach
     </div>
