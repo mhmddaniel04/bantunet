@@ -562,6 +562,14 @@
     z-index: 2;
 }
 
+/* The heart takes the top-right corner, so "Featured" sits under the category tag.
+   Extra class names so this wins over the older rule in the main stylesheet. */
+.event-card .event-card__tag.event-card__tag--featured {
+    top: 46px;
+    right: auto;
+    left: 14px;
+}
+
 .event-card__save:focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
