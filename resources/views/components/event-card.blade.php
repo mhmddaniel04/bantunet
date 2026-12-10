@@ -1,6 +1,7 @@
 {{--
     Usage: <x-event-card :event="$event" />
     Optional: :similarity="0.87" shows "87% similar" with a sparkles icon (used by "You may also like").
+    The heart (A8) saves the initiative in this browser — see app.js section 13.
 --}}
 @props(['event', 'similarity' => null])
 
@@ -23,6 +24,12 @@
             <span class="event-card__tag event-card__tag--featured"><x-icon name="star" size="13" /> {{ __('Featured') }}</span>
         @endif
     </a>
+
+    {{-- Outside the photo link, because a button cannot sit inside a link --}}
+    <button type="button" class="save-btn event-card__save" data-save="{{ $event->event_id }}" aria-pressed="false"
+            aria-label="{{ __('Save :title', ['title' => $event->title]) }}">
+        <x-icon name="heart" />
+    </button>
 
     <div class="event-card__body">
         <p class="event-card__meta">

@@ -23,6 +23,18 @@
             </nav>
 
             <div class="site-header__actions">
+                {{-- Saved initiatives; the data-msg-* text is used by the toast in app.js section 13 --}}
+                <a href="{{ route('saved.index') }}" data-saved-link
+                   data-msg-saved="{{ __('Saved to your list') }}"
+                   data-msg-removed="{{ __('Removed from saved') }}"
+                   data-msg-view="{{ __('View') }}"
+                   data-msg-full="{{ __('You can save up to 50 initiatives. Remove some first.') }}"
+                   @class(['saved-link', 'is-active' => request()->routeIs('saved.*')])
+                   aria-label="{{ __('Saved initiatives') }}" title="{{ __('Saved initiatives') }}">
+                    <x-icon name="heart" />
+                    <span class="saved-link__count" data-saved-count hidden>0</span>
+                </a>
+
                 <x-lang-switch />
 
                 @auth
@@ -49,6 +61,12 @@
                     {{ $link['label'] }}
                 </a>
             @endforeach
+
+            <a href="{{ route('saved.index') }}"
+               @class(['mobile-nav__link', 'is-active' => request()->routeIs('saved.*')])>
+                <x-icon name="heart" tone="brand" /> {{ __('Saved initiatives') }}
+                <span class="saved-link__count saved-link__count--inline" data-saved-count hidden>0</span>
+            </a>
 
             {{-- Language switch for phones (the header one is hidden with the other actions) --}}
             <div class="mobile-nav__lang">

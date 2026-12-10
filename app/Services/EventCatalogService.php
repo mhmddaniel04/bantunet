@@ -104,6 +104,25 @@ class EventCatalogService
         return $query;
     }
 
+        /**
+     * Saved page: the initiatives a volunteer bookmarked (drafts are never shown).
+     * Open ones first, soonest date first; past and closed ones follow.
+     */
+    public function savedEvents(array $ids): Collection
+    {
+        if ($ids === []) {
+            return collect();
+        }
+
+        return $this->baseQuery()
+            ->whereKey($ids)
+            ->where('status', '!=', Event::STATUS_DRAFT)
+            ->orderBy('event_date')
+            ->orderBy('start_time')
+            ->get();
+    }
+
+
     /** Home page: featured first, then the soonest. */
     public function featured(int $limit = 3): Collection
     {

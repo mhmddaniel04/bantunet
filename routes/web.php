@@ -15,6 +15,7 @@ use App\Http\Controllers\Public\HomeController;
 use App\Http\Controllers\Public\LocaleController;
 use App\Http\Controllers\Public\MatchController;
 use App\Http\Controllers\Public\TrackingController;
+use App\Http\Controllers\Public\SavedController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,6 +54,13 @@ Route::post('/events/{event}/apply', [PublicApplicationController::class, 'store
     ->whereNumber('event')
     ->middleware('throttle:5,1')
     ->name('events.apply.store');
+
+// Saved initiatives (bookmarks kept in the browser's localStorage)
+Route::get('/saved', [SavedController::class, 'index'])->name('saved.index');
+Route::get('/saved/cards', [SavedController::class, 'cards'])
+    ->middleware('throttle:60,1')
+    ->name('saved.cards');
+
 
 // Track application (tracking code + email)
 Route::get('/track', [TrackingController::class, 'index'])->name('track.index');

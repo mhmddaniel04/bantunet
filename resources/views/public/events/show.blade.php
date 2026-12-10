@@ -138,6 +138,15 @@
                                 <p class="status-banner">{{ $closedMessage }}</p>
                             @else
                                 <a href="{{ route('events.apply', $event) }}" class="btn btn--primary btn--block">{{ __('Apply now') }}</a>
+
+                                {{-- Bookmark in this browser (app.js section 13) --}}
+                                <button type="button" class="btn btn--secondary btn--block save-toggle"
+                                        data-save="{{ $event->event_id }}" aria-pressed="false">
+                                    <x-icon name="heart" />
+                                    <span class="save-toggle__off">{{ __('Save for later') }}</span>
+                                    <span class="save-toggle__on">{{ __('Saved') }}</span>
+                                </button>
+
                                 <p class="detail-card__note">{{ __('No account needed · takes about 3 minutes') }}</p>
                             @endif
                         </div>
