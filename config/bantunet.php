@@ -12,6 +12,13 @@
 
 return [
 
+    /*
+    | Testing only: send EVERY email to this one inbox instead of the real
+    | recipient (sample data uses fake addresses like @example.com, which
+    | would bounce). Leave MAIL_ALWAYS_TO empty in .env to send normally.
+    */
+    'mail_always_to' => env('MAIL_ALWAYS_TO'),
+
     'states' => [
         'Johor',
         'Kedah',
