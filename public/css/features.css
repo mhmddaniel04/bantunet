@@ -713,3 +713,90 @@
     .event-card.is-leaving { transition: none; }
     .save-toggle[aria-pressed="true"] .icon { animation: none; }
 }
+
+/* ==========================================================================
+   Volunteer certificates
+   Tracking page "Your certificate is ready" block + the public verify page.
+   ========================================================================== */
+.cert-ready {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-lg);
+    background: var(--cream);
+}
+
+.cert-ready__icon,
+.verify-result__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: var(--white);
+}
+
+.cert-ready__title {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.cert-ready p {
+    margin: 0;
+    color: var(--ink-70);
+    font-size: 14px;
+}
+
+.cert-ready .cert-ready__code {
+    margin-top: 6px;
+    color: var(--ink-50);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cert-ready__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    margin-top: 16px;
+}
+
+.verify-result {
+    margin-top: 24px;
+}
+
+.verify-result__head {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.verify-result__title {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.verify-result__text {
+    margin: 0;
+    color: var(--ink-70);
+    font-size: 14px;
+}
+
+.verify-result .detail-list {
+    margin-top: 20px;
+}
+
+.verify-result--valid .verify-result__icon   { background: var(--success); }
+.verify-result--invalid .verify-result__icon { background: var(--brand); }
+.verify-result--missing .verify-result__icon { background: var(--ink-50); }
+
+@media (max-width: 480px) {
+    .cert-ready {
+        flex-direction: column;
+    }
+}

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Public\TrackRequest;
 use App\Models\Submission;
 use App\Services\ApplicationService;
+use App\Services\CertificateService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -19,8 +20,10 @@ class TrackingController extends Controller
 {
     public const SESSION_KEY = 'tracked_submissions';
 
-    public function __construct(private ApplicationService $applications)
-    {
+    public function __construct(
+        private ApplicationService $applications,
+        private CertificateService $certificates,
+    ) {
     }
 
     public function index(Request $request): View
@@ -55,6 +58,11 @@ class TrackingController extends Controller
         }
 
         $submission->load('event.organization', 'event.category');
+
+        // Volunteers marked before certificates existed get their number now.
+        if ($submission->hasCertificate()) {
+            $this->certificates->issue($submission);
+        }
 
         return view('public.track.show', [
             'submission'  => $submission,

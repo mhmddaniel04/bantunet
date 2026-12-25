@@ -95,7 +95,31 @@
                         </div>
                     @endif
 
-                    @if ($status === Submission::STATUS_APPROVED)
+                    @if ($submission->hasCertificate())
+                        {{-- Attended: thank-you + certificate download --}}
+                        <div class="track-section cert-ready">
+                            <span class="cert-ready__icon"><x-icon name="award" size="22" /></span>
+                            <div>
+                                <h3 class="cert-ready__title">{{ __('Your certificate is ready') }}</h3>
+                                <p>
+                                    {{ __('Thank you for volunteering with :org!', ['org' => $organization->org_name]) }}
+                                    @if ($submission->hoursLabel())
+                                        {{ __('You gave :hours hours of your time.', ['hours' => $submission->hoursLabel()]) }}
+                                    @endif
+                                </p>
+                                <p class="cert-ready__code">{{ __('Certificate no. :code', ['code' => $submission->certificate_code]) }}</p>
+
+                                <div class="cert-ready__actions">
+                                    <a href="{{ route('track.certificate', $submission) }}" class="btn btn--primary btn--sm">
+                                        <x-icon name="download" /> {{ __('Download certificate (PDF)') }}
+                                    </a>
+                                    <a href="{{ route('certificates.verify', $submission->certificate_code) }}" class="link" target="_blank">
+                                        {{ __('Verification page') }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    @elseif ($status === Submission::STATUS_APPROVED)
                         <div class="track-section alert alert--success">
                             <strong>{{ __('What’s next?') }}</strong>
                             {{ __('Arrive 15 minutes early on :date.', ['date' => $event->event_date->translatedFormat('j F')]) }}

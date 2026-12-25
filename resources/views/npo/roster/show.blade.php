@@ -63,6 +63,7 @@
                                 <th>T-shirt</th>
                                 <th>Attended</th>
                                 <th>Hours</th>
+                                <th>Certificate</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -102,16 +103,27 @@
                                             <p class="field__error">{{ $message }}</p>
                                         @enderror
                                     </td>
+                                    <td>
+                                        @if ($volunteer->hasCertificate())
+                                            <a href="{{ route('npo.events.certificate', [$event, $volunteer]) }}" class="link">
+                                                <x-icon name="download" /> PDF
+                                            </a>
+                                        @else
+                                            <span class="table__sub">After attendance</span>
+                                        @endif
+                                    </td>
                                 </tr>
                             @endforeach
                         </tbody>
                     </table>
                 </div>
             </div>
-
             @if ($canMark)
                 <div class="form-actions">
-                    <p class="field__hint" style="margin-right: auto;">Hours are only saved for volunteers ticked as attended.</p>
+                    <p class="field__hint" style="margin-right: auto;">
+                        Hours are only saved for volunteers ticked as attended.
+                        Newly ticked volunteers are emailed their certificate (PDF) when you save.
+                    </p>
                     <button type="submit" class="btn btn--primary">Save attendance</button>
                 </div>
             @endif

@@ -54,6 +54,7 @@ class Submission extends Model
             'attended' => 'boolean',
             'hours_volunteered' => 'decimal:2',
             'embedded_at' => 'datetime',
+            'certificate_issued_at' => 'datetime',
         ];
     }
 
@@ -97,6 +98,37 @@ class Submission extends Model
         } while (static::where('tracking_code', $code)->exists());
 
         return $code;
+    }
+
+    /** e.g. "BNC-7K2QX9AB": printed on the certificate, checked on the verify page. */
+    public static function generateCertificateCode(): string
+    {
+        $alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+        do {
+            $code = 'BNC-';
+            for ($i = 0; $i < 8; $i++) {
+                $code .= $alphabet[random_int(0, strlen($alphabet) - 1)];
+            }
+        } while (static::where('certificate_code', $code)->exists());
+
+        return $code;
+    }
+
+    /** A certificate exists for approved volunteers the NPO marked as attended. */
+    public function hasCertificate(): bool
+    {
+        return $this->review_status === self::STATUS_APPROVED && $this->attended;
+    }
+
+    /** 4.00 → "4", 3.50 → "3.5", null → null */
+    public function hoursLabel(): ?string
+    {
+        if ($this->hours_volunteered === null || (float) $this->hours_volunteered <= 0) {
+            return null;
+        }
+
+        return rtrim(rtrim(number_format((float) $this->hours_volunteered, 2, '.', ''), '0'), '.');
     }
 
     public function isPending(): bool

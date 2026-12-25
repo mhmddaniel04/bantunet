@@ -16,6 +16,7 @@ use App\Http\Controllers\Public\LocaleController;
 use App\Http\Controllers\Public\MatchController;
 use App\Http\Controllers\Public\TrackingController;
 use App\Http\Controllers\Public\SavedController;
+use App\Http\Controllers\Public\CertificateController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -71,6 +72,15 @@ Route::get('/track/{submission:tracking_code}', [TrackingController::class, 'sho
     ->name('track.show');
 Route::post('/track/{submission:tracking_code}/withdraw', [TrackingController::class, 'withdraw'])
     ->name('track.withdraw');
+Route::get('/track/{submission:tracking_code}/certificate', [CertificateController::class, 'download'])
+    ->middleware('throttle:20,1')
+    ->name('track.certificate');
+
+// Check a volunteer certificate number (public, e.g. for universities and employers)
+Route::get('/verify/{code?}', [CertificateController::class, 'verify'])
+    ->where('code', '[A-Za-z0-9-]{4,20}')
+    ->middleware('throttle:30,1')
+    ->name('certificates.verify');
 
 /*
 |--------------------------------------------------------------------------
@@ -124,6 +134,10 @@ Route::prefix('npo')->group(function () {
                     Route::put('attendance', 'attendance')->name('events.attendance');
                     Route::get('export', 'export')->name('events.roster.export');
                     Route::get('print', 'print')->name('events.roster.print');
+                    Route::get('{submission}/certificate', 'certificate')
+                        ->whereNumber('submission')
+                        ->middleware('throttle:60,1')
+                        ->name('events.certificate');
                 });
 
             // Applications
